@@ -1,0 +1,22 @@
+{
+  "name": "upcomer-store",
+  "version": "2.0.0",
+  "description": "Next-Generation High-Performance E-Commerce Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo 'Static assets ready for deployment'"
+  },
+  "keywords": [
+    "ecommerce",
+    "store",
+    "upcomer",
+    "shopping"
+  ],
+  "author": "Upcomer Team",
+  "license": "MIT",
+  "devDependencies": {
+    "sharp": "^0.35.4"
+  }
+}

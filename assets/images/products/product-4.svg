@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240">
+  <rect width="300" height="240" rx="8" fill="#F8FAFC"/>
+  <!-- Nike Cloudfoam Black -->
+  <path d="M50 175 L250 175 C245 150, 220 140, 195 140 C175 140, 160 100, 120 95 C95 90, 70 110, 55 140 Z" fill="#1E293B"/>
+  <path d="M45 175 L255 175 C260 175, 260 202, 250 205 L50 205 C40 205, 40 175, 45 175 Z" fill="#E2E8F0"/>
+  <path d="M100 140 Q150 145 195 130 Q160 155 125 150 Z" fill="#38BDF8"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <rect width="300" height="200" rx="8" fill="#F8FAFC"/>
+  <!-- Game Controller -->
+  <path d="M70 70 C70 40, 230 40, 230 70 C240 120, 220 160, 190 160 C175 160, 160 135, 150 135 C140 135, 125 160, 110 160 C80 160, 60 120, 70 70 Z" fill="#1E293B"/>
+  <!-- D-Pad -->
+  <rect x="95" y="80" width="10" height="30" rx="2" fill="#64748B"/>
+  <rect x="85" y="90" width="30" height="10" rx="2" fill="#64748B"/>
+  <!-- Action Buttons -->
+  <circle cx="190" cy="85" r="5" fill="#EF4444"/>
+  <circle cx="205" cy="95" r="5" fill="#3B82F6"/>
+  <circle cx="175" cy="95" r="5" fill="#10B981"/>
+  <circle cx="190" cy="105" r="5" fill="#F59E0B"/>
+  <!-- Joysticks -->
+  <circle cx="130" cy="115" r="14" fill="#334155"/>
+  <circle cx="170" cy="115" r="14" fill="#334155"/>
+</svg>

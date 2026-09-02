@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <rect width="300" height="200" rx="8" fill="#FFF7ED"/>
+  <!-- Wall Clock -->
+  <circle cx="150" cy="100" r="70" fill="#FFFFFF" stroke="#1E293B" stroke-width="8"/>
+  <circle cx="150" cy="100" r="4" fill="#E53935"/>
+  <!-- Hands -->
+  <line x1="150" y1="100" x2="150" y2="55" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+  <line x1="150" y1="100" x2="185" y2="100" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+  <line x1="150" y1="100" x2="125" y2="125" stroke="#E53935" stroke-width="2" stroke-linecap="round"/>
+  <!-- Hour Markers -->
+  <circle cx="150" cy="40" r="3" fill="#64748B"/>
+  <circle cx="210" cy="100" r="3" fill="#64748B"/>
+  <circle cx="150" cy="160" r="3" fill="#64748B"/>
+  <circle cx="90" cy="100" r="3" fill="#64748B"/>
+</svg>

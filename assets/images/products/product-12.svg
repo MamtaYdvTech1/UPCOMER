@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240">
+  <rect width="300" height="240" rx="8" fill="#F8FAFC"/>
+  <!-- Razer Kraken Headset -->
+  <path d="M80 140 C75 50, 225 50, 220 140" stroke="#0F172A" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <rect x="65" y="120" width="40" height="65" rx="18" fill="#10B981"/>
+  <rect x="195" y="120" width="40" height="65" rx="18" fill="#10B981"/>
+  <circle cx="85" cy="152" r="12" fill="#0F172A"/>
+  <circle cx="215" cy="152" r="12" fill="#0F172A"/>
+  <!-- Razer Logo Accent -->
+  <path d="M82 148 L88 156 L85 152 Z" fill="#10B981"/>
+</svg>

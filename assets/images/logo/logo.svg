@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 50" width="240" height="50">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E53935"/>
+      <stop offset="100%" stop-color="#FF6B35"/>
+    </linearGradient>
+  </defs>
+  <!-- Shopping Bag Icon -->
+  <rect x="5" y="10" width="32" height="34" rx="7" fill="url(#logoGrad)"/>
+  <path d="M15 10V8A6 6 0 0 1 27 8v2" stroke="#FFFFFF" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  <circle cx="16" cy="20" r="2" fill="#FFFFFF"/>
+  <circle cx="26" cy="20" r="2" fill="#FFFFFF"/>
+  <path d="M15 27 C 18 31, 24 31, 27 27" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  
+  <!-- Brand Text -->
+  <text x="46" y="34" font-family="'Outfit', 'Inter', 'Segoe UI', sans-serif" font-weight="900" font-size="24" fill="#111827" letter-spacing="-0.5">
+    SHOP<tspan fill="url(#logoGrad)">NOVA</tspan>
+  </text>
+  <rect x="175" y="16" width="38" height="18" rx="4" fill="#FFF3E0"/>
+  <text x="180" y="29" font-family="'Inter', sans-serif" font-weight="700" font-size="10" fill="#E53935">PRO</text>
+</svg>

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pdpPageTitle">Product Details — Upcomer Store</title>
+  <meta name="description" content="Explore specifications, customer reviews, variant selectors, and smart bundles on Upcomer.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-theme="light">
+
+  <!-- ==========================================================================
+       TOP ANNOUNCEMENT BAR
+       ========================================================================== -->
+  <div class="announcement-bar" id="upcomerAnnouncement">
+    <div class="container announcement-inner">
+      <div class="announcement-text">
+        <span>🔥 <strong>Mega Sale</strong> — Up to 40% OFF Selected Items</span>
+        <span>|</span>
+        <span>🚚 <strong>Free Express Shipping</strong> on Orders $75+</span>
+        <a href="deals.html" class="announcement-link">Shop Deals Now →</a>
+      </div>
+      <button class="announcement-close-btn" aria-label="Dismiss Announcement">&times;</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MASTER HEADER
+       ========================================================================== -->
+  <header class="master-header" id="masterHeader">
+    <div class="container master-header-container">
+      
+      <div class="master-header-left">
+        <button class="hamburger-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <a href="index.html" class="master-brand" title="Upcomer Home">
+          <img src="assets/images/logo/upcomer-cropped-logo.png" alt="Upcomer Logo" class="brand-logo-img">
+        </a>
+      </div>
+
+      <div class="master-search-wrapper" id="masterSearchWrapper">
+        <form class="master-search-form" id="masterSearchForm" action="shop.html" method="GET" role="search">
+          <input type="text" class="master-search-input" id="globalSearchInput" name="q" placeholder="Search products, brands, categories..." autocomplete="off" aria-label="Search catalog">
+          <button type="button" class="search-clear-btn" aria-label="Clear search" style="display:none;">✕</button>
+          <button type="submit" class="master-search-submit" aria-label="Submit search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+        </form>
+        <div class="live-search-dropdown" style="display:none;"></div>
+      </div>
+
+      <div class="master-header-actions">
+        <button class="header-action-btn theme-header-btn" id="themeToggleBtn" type="button" title="Switch Light/Dark Mode" aria-label="Toggle theme">
+          <span class="theme-icon" id="headerThemeIcon">☀️</span>
+        </button>
+
+        <a href="wishlist.html" class="header-action-btn wishlist-header-btn" title="Saved Wishlist" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="action-badge badge-red global-wishlist-count" style="display:none;">0</span>
+        </a>
+
+        <a href="cart.html" class="header-action-btn cart-header-btn" id="headerCartBtn" title="Shopping Cart" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="action-badge global-cart-badge" style="display:none;">0</span>
+        </a>
+
+        <div class="header-account-wrapper" id="headerAccountArea"></div>
+      </div>
+    </div>
+
+    <!-- Navigation Strip -->
+    <nav class="master-nav-strip">
+      <div class="container master-nav-container">
+        
+        <div class="master-nav-left">
+          <!-- All Departments Trigger -->
+          <button class="nav-depts-btn desktop-only" id="openDeptsBtn" type="button" aria-expanded="false">
+            <div class="dept-hamburger-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span>All Departments</span>
+            <svg class="dept-arrow-icon" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l4 4 4-4"/></svg>
+          </button>
+
+          <div class="master-nav-links desktop-only">
+            <a href="index.html" class="nav-link-item">Home</a>
+            <a href="shop.html" class="nav-link-item active">Shop</a>
+            <a href="deals.html" class="nav-link-item deals-pill">🔥 Flash Deals</a>
+            <a href="track-order.html" class="nav-link-item">Track Order</a>
+          </div>
+        </div>
+
+        <div class="master-nav-support desktop-only">
+          <a href="tel:+18005558726" class="nav-support-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span><strong>Support:</strong> +1 (800) 555-UPCOMER</span>
+          </a>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN PRODUCT DETAIL CONTAINER
+       ========================================================================== -->
+  <main class="container" style="padding-top: 24px; padding-bottom: 60px;">
+    
+    <!-- Breadcrumb -->
+    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;" id="pdpBreadcrumb">
+      <a href="index.html">Home</a> &nbsp;/&nbsp; 
+      <a href="shop.html">Shop</a> &nbsp;/&nbsp; 
+      <span id="breadcrumbCat">Category</span> &nbsp;/&nbsp; 
+      <span style="color:var(--text-main); font-weight:600;" id="breadcrumbTitle">Product</span>
+    </div>
+
+    <!-- Product Top Grid -->
+    <div class="product-detail-grid" id="productMainGrid">
+      
+      <!-- Left: Image Gallery -->
+      <div class="pdp-gallery-wrap">
+        <div class="pdp-gallery-main">
+          <img src="assets/images/products/white_running_sneakers.jpg" alt="Product" class="pdp-main-img" id="mainPdpImage">
+          <span class="card-badge" id="pdpBadge" style="display:none;"></span>
+        </div>
+        <div class="pdp-thumbnails" id="pdpThumbnails"></div>
+      </div>
+
+      <!-- Right: Product Purchase Controls -->
+      <div class="pdp-info">
+        <div class="pdp-brand-sku">
+          <span class="pdp-brand" id="pdpBrand">BRAND</span>
+          <span class="pdp-sku" id="pdpSku">SKU: UPC-001</span>
+        </div>
+
+        <h1 class="pdp-title" id="pdpTitle">Product Name</h1>
+
+        <div class="pdp-rating-row">
+          <div class="card-stars" id="pdpStars">★★★★★</div>
+          <span style="font-weight:700;" id="pdpRatingNum">4.9</span>
+          <span style="color:var(--text-muted);" id="pdpReviewCount">(1,240 verified reviews)</span>
+          <span class="stock-pill in" id="pdpStockPill" style="margin-left:auto;">In Stock</span>
+        </div>
+
+        <div class="pdp-price-row">
+          <span class="pdp-price" id="pdpPrice">$129.99</span>
+          <span class="pdp-original-price" id="pdpOriginalPrice">$169.99</span>
+          <span class="pdp-discount-badge" id="pdpDiscountBadge">-24% OFF</span>
+        </div>
+
+        <p style="color:var(--text-muted); font-size:1rem; line-height:1.6; margin-bottom:24px;" id="pdpDescription">
+          Detailed product description.
+        </p>
+
+        <!-- Variants: Sizes & Colors -->
+        <div id="pdpVariantsContainer"></div>
+
+        <!-- Quantity & Action Buttons -->
+        <div style="display:flex; gap:14px; align-items:center; margin-top:28px; flex-wrap:wrap;">
+          <div class="qv-qty-selector">
+            <button class="qv-qty-btn" id="qtyMinusBtn">−</button>
+            <input type="number" id="pdpQtyInput" value="1" min="1" max="99" class="qv-qty-input">
+            <button class="qv-qty-btn" id="qtyPlusBtn">+</button>
+          </div>
+
+          <button class="btn btn-primary btn-lg" id="pdpAddToCartBtn" style="flex:1;">
+            Add to Cart 🛒
+          </button>
+
+          <button class="btn btn-secondary btn-lg" id="pdpBuyNowBtn">
+            Buy Now ⚡
+          </button>
+
+          <button class="qv-wishlist-icon-btn" id="pdpWishlistBtn" title="Add to Wishlist" style="width:52px; height:52px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+
+        <!-- Trust Guarantee Strip -->
+        <div class="pdp-guarantee-strip">
+          <div>🚚 <strong>Free Delivery</strong><br><span style="color:var(--text-muted);">Orders $75+</span></div>
+          <div>🔒 <strong>Secure Checkout</strong><br><span style="color:var(--text-muted);">256-bit SSL</span></div>
+          <div>↩ <strong>30-Day Returns</strong><br><span style="color:var(--text-muted);">Hassle-free guarantee</span></div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==========================================================================
+         PRODUCT INFORMATION TABS
+         ========================================================================== -->
+    <div class="pdp-tabs-container">
+      <div class="pdp-tabs-header">
+        <button class="pdp-tab-btn active" data-tab="tab-desc">Description & Highlights</button>
+        <button class="pdp-tab-btn" data-tab="tab-specs">Technical Specifications</button>
+        <button class="pdp-tab-btn" data-tab="tab-reviews">Customer Reviews (<span id="tabReviewsCount">0</span>)</button>
+        <button class="pdp-tab-btn" data-tab="tab-shipping">Shipping & Delivery</button>
+        <button class="pdp-tab-btn" data-tab="tab-returns">Returns & Warranty</button>
+      </div>
+
+      <!-- Tab 1: Description -->
+      <div class="pdp-tab-content active" id="tab-desc">
+        <h3 style="font-size:1.3rem; margin-bottom:14px;">Product Overview</h3>
+        <p style="color:var(--text-muted); font-size:1rem; line-height:1.7; margin-bottom:20px;" id="tabDescFull"></p>
+        
+        <h4 style="font-size:1.1rem; margin-bottom:12px;">Key Engineering Highlights</h4>
+        <ul style="list-style:disc; margin-left:20px; color:var(--text-muted); line-height:1.8;" id="tabFeaturesList"></ul>
+      </div>
+
+      <!-- Tab 2: Specifications -->
+      <div class="pdp-tab-content" id="tab-specs">
+        <h3 style="font-size:1.3rem; margin-bottom:16px;">Detailed Specifications</h3>
+        <table class="specs-table" id="pdpSpecsTable"></table>
+      </div>
+
+      <!-- Tab 3: Customer Reviews -->
+      <div class="pdp-tab-content" id="tab-reviews">
+        <div class="reviews-summary-grid">
+          <div class="overall-score-box">
+            <div class="big-rating-number" id="reviewSummaryScore">4.9</div>
+            <div class="card-stars" id="reviewSummaryStars" style="font-size:1.3rem; margin:8px 0;">★★★★★</div>
+            <p style="color:var(--text-muted); font-size:0.85rem;" id="reviewSummaryTotal">Based on 1,240 reviews</p>
+          </div>
+
+          <div>
+            <h4 style="margin-bottom:14px;">Rating Breakdown</h4>
+            <div class="rating-distribution-bar">
+              <span>5 Stars</span>
+              <div class="dist-bar-track"><div class="dist-bar-fill" style="width: 82%;"></div></div>
+              <span>82%</span>
+            </div>
+            <div class="rating-distribution-bar">
+              <span>4 Stars</span>
+              <div class="dist-bar-track"><div class="dist-bar-fill" style="width: 12%;"></div></div>
+              <span>12%</span>
+            </div>
+            <div class="rating-distribution-bar">
+              <span>3 Stars</span>
+              <div class="dist-bar-track"><div class="dist-bar-fill" style="width: 4%;"></div></div>
+              <span>4%</span>
+            </div>
+            <div class="rating-distribution-bar">
+              <span>2 Stars</span>
+              <div class="dist-bar-track"><div class="dist-bar-fill" style="width: 1%;"></div></div>
+              <span>1%</span>
+            </div>
+            <div class="rating-distribution-bar">
+              <span>1 Star</span>
+              <div class="dist-bar-track"><div class="dist-bar-fill" style="width: 1%;"></div></div>
+              <span>1%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Write Review Form -->
+        <div style="background-color:var(--bg-surface-alt); padding:24px; border-radius:var(--radius-md); margin-bottom:30px;">
+          <h4 style="margin-bottom:12px;">Leave a Verified Customer Review</h4>
+          <form id="writeReviewForm" onsubmit="handleReviewSubmit(event);">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:14px;">
+              <input type="text" id="reviewerName" class="form-input" placeholder="Your Name" required>
+              <select id="reviewerRating" class="form-input" required>
+                <option value="5">★★★★★ (5/5) Exceptional</option>
+                <option value="4">★★★★☆ (4/5) Very Good</option>
+                <option value="3">★★★☆☆ (3/5) Average</option>
+                <option value="2">★★☆☆☆ (2/5) Disappointed</option>
+                <option value="1">★☆☆☆☆ (1/5) Poor</option>
+              </select>
+            </div>
+            <textarea id="reviewerText" class="form-input" rows="3" placeholder="Share your experience with this product..." required style="margin-bottom:14px;"></textarea>
+            <button type="submit" class="btn btn-primary">Submit Review ✓</button>
+          </form>
+        </div>
+
+        <!-- Reviews List -->
+        <div id="customerReviewsList" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </div>
+
+      <!-- Tab 4: Shipping -->
+      <div class="pdp-tab-content" id="tab-shipping">
+        <h3 style="font-size:1.3rem; margin-bottom:14px;">Fast & Reliable Global Shipping</h3>
+        <p style="color:var(--text-muted); line-height:1.7; margin-bottom:16px;">
+          All orders are packaged in eco-friendly protective packaging and dispatched from our local fulfillment centers within 24 business hours.
+        </p>
+        <ul style="list-style:disc; margin-left:20px; color:var(--text-muted); line-height:1.8;">
+          <li><strong>Standard Tracked Shipping (2-4 Days):</strong> Free on orders $75+ ($9.99 for smaller orders).</li>
+          <li><strong>Express Priority Overnight (1-2 Days):</strong> Available at checkout for $14.99.</li>
+          <li>Real-time automated tracking updates via SMS & Email.</li>
+        </ul>
+      </div>
+
+      <!-- Tab 5: Returns -->
+      <div class="pdp-tab-content" id="tab-returns">
+        <h3 style="font-size:1.3rem; margin-bottom:14px;">30-Day Hassle-Free Returns & 1-Year Warranty</h3>
+        <p style="color:var(--text-muted); line-height:1.7; margin-bottom:16px;">
+          We stand behind the quality of every product sold on Upcomer. If you are not 100% satisfied with your purchase, you may return it in its original packaging within 30 days for a full refund.
+        </p>
+        <ul style="list-style:disc; margin-left:20px; color:var(--text-muted); line-height:1.8;">
+          <li>Free prepaid return shipping labels generated instantly from your Account dashboard.</li>
+          <li>Includes 1-Year Official Manufacturer Warranty against manufacturing defects.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ==========================================================================
+         FREQUENTLY BOUGHT TOGETHER BUNDLE
+         ========================================================================== -->
+    <div style="margin-top:50px; background-color:var(--bg-surface); border-radius:var(--radius-lg); border:1px solid var(--border-light); padding:32px;" id="frequentlyBoughtSection">
+      <h3 style="font-size:1.35rem; font-weight:800; margin-bottom:20px;">Frequently Bought Together</h3>
+      <div id="bundleContainer" style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;"></div>
+    </div>
+
+    <!-- ==========================================================================
+         YOU MAY ALSO LIKE (RELATED PRODUCTS)
+         ========================================================================== -->
+    <div style="margin-top:60px;">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">You May Also Like</h2>
+          <p class="section-subtitle">Complementary gear recommended based on your viewing history</p>
+        </div>
+      </div>
+      <div class="products-grid" id="relatedProductsGrid"></div>
+    </div>
+
+  </main>
+
+  <!-- ==========================================================================
+       MASTER FOOTER
+       ========================================================================== -->
+  <footer class="master-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="assets/images/logo/upcomer-cropped-logo.png" alt="Upcomer" class="footer-logo-img">
+          <p class="footer-desc">Upcomer is your premier multi-view shopping platform for technology, footwear, and smart living.</p>
+          <div class="footer-socials">
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn x-twitter" title="Follow on X (Twitter)" aria-label="X (Twitter)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram" title="Follow on Instagram" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn facebook" title="Like on Facebook" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn youtube" title="Subscribe on YouTube" aria-label="YouTube">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn linkedin" title="Connect on LinkedIn" aria-label="LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="deals.html">Flash Deals</a></li>
+            <li><a href="shop.html?tag=bestseller">Best Sellers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="track-order.html">Track Order</a></li>
+            <li><a href="orders.html">Order History</a></li>
+            <li><a href="account.html">Help & FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>My Account</h4>
+          <ul class="footer-links">
+            <li><a href="account.html">Account Dashboard</a></li>
+            <li><a href="wishlist.html">Saved Wishlist</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="account.html">Privacy Policy</a></li>
+            <li><a href="account.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Upcomer Inc. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    let currentProduct = null;
+    let selectedVariant = '';
+    let selectedColor = '';
+
+    function initProductPage() {
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get('id') || 'nike-air-max-001';
+      currentProduct = window.UPCOMER_PRODUCTS.getProductById(productId);
+
+      if (!currentProduct) {
+        currentProduct = window.UPCOMER_PRODUCTS.getAllProducts()[0];
+      }
+
+      // Track recently viewed
+      window.UPCOMER_STORE.addToRecentlyViewed(currentProduct.id);
+
+      // Set Page Title
+      document.title = `${currentProduct.name} — Upcomer Store`;
+      document.getElementById('breadcrumbCat').innerHTML = `<a href="shop.html?category=${encodeURIComponent(currentProduct.category)}">${currentProduct.category}</a>`;
+      document.getElementById('breadcrumbTitle').textContent = currentProduct.name;
+
+      // Populate Top Info
+      document.getElementById('pdpBrand').textContent = currentProduct.brand;
+      document.getElementById('pdpSku').textContent = `SKU: ${currentProduct.sku || currentProduct.id.toUpperCase()}`;
+      document.getElementById('pdpTitle').textContent = currentProduct.name;
+      document.getElementById('pdpPrice').textContent = `$${currentProduct.price.toFixed(2)}`;
+      
+      if (currentProduct.originalPrice) {
+        document.getElementById('pdpOriginalPrice').textContent = `$${currentProduct.originalPrice.toFixed(2)}`;
+        document.getElementById('pdpOriginalPrice').style.display = 'inline';
+      } else {
+        document.getElementById('pdpOriginalPrice').style.display = 'none';
+      }
+
+      if (currentProduct.discount) {
+        document.getElementById('pdpDiscountBadge').textContent = `-${currentProduct.discount}% OFF`;
+        document.getElementById('pdpDiscountBadge').style.display = 'inline-block';
+      } else {
+        document.getElementById('pdpDiscountBadge').style.display = 'none';
+      }
+
+      document.getElementById('pdpDescription').textContent = currentProduct.description;
+      document.getElementById('pdpRatingNum').textContent = currentProduct.rating.toFixed(1);
+      document.getElementById('pdpReviewCount').textContent = `(${currentProduct.reviews.toLocaleString()} customer reviews)`;
+      document.getElementById('tabReviewsCount').textContent = currentProduct.reviews.toLocaleString();
+
+      if (currentProduct.badge) {
+        const badgeEl = document.getElementById('pdpBadge');
+        badgeEl.textContent = currentProduct.badge;
+        badgeEl.style.display = 'block';
+      }
+
+      // Stock
+      const stockPill = document.getElementById('pdpStockPill');
+      if (currentProduct.stock === 0) {
+        stockPill.textContent = 'Out of Stock';
+        stockPill.className = 'stock-pill out';
+        document.getElementById('pdpAddToCartBtn').disabled = true;
+        document.getElementById('pdpAddToCartBtn').textContent = 'Sold Out';
+        document.getElementById('pdpBuyNowBtn').disabled = true;
+      } else {
+        stockPill.textContent = currentProduct.stock <= 5 ? `Only ${currentProduct.stock} left in stock` : 'In Stock & Ready to Ship';
+        stockPill.className = currentProduct.stock <= 5 ? 'stock-pill out' : 'stock-pill in';
+      }
+
+      // Wishlist state
+      const isWish = window.UPCOMER_STORE.isWishlisted(currentProduct.id);
+      const wishBtn = document.getElementById('pdpWishlistBtn');
+      if (isWish) {
+        wishBtn.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+      }
+      wishBtn.addEventListener('click', () => {
+        const active = window.UPCOMER_STORE.toggleWishlist(currentProduct.id);
+        wishBtn.innerHTML = active
+          ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
+          : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+      });
+
+      // Gallery Images
+      const gallery = currentProduct.images && currentProduct.images.length > 0 ? currentProduct.images : [currentProduct.image];
+      const mainImg = document.getElementById('mainPdpImage');
+      mainImg.src = gallery[0];
+
+      const thumbsContainer = document.getElementById('pdpThumbnails');
+      thumbsContainer.innerHTML = gallery.map((img, i) => `
+        <button class="pdp-thumb-btn ${i === 0 ? 'active' : ''}" onclick="document.getElementById('mainPdpImage').src='${img}'; document.querySelectorAll('.pdp-thumb-btn').forEach(b => b.classList.remove('active')); this.classList.add('active');">
+          <img src="${img}" alt="Thumbnail ${i + 1}">
+        </button>
+      `).join('');
+
+      // Variant Selectors (Sizes & Colors)
+      const variantsWrap = document.getElementById('pdpVariantsContainer');
+      let variantsHTML = '';
+
+      if (currentProduct.sizes && currentProduct.sizes.length > 0) {
+        selectedVariant = currentProduct.sizes[0];
+        variantsHTML += `
+          <div class="qv-option-group" style="margin-top:16px;">
+            <label class="qv-option-label">${currentProduct.variantType || 'Select Option'}:</label>
+            <div class="qv-sizes-wrap" id="sizeSelectorWrap">
+              ${currentProduct.sizes.map((s, idx) => `
+                <button class="qv-size-btn ${idx === 0 ? 'active' : ''}" onclick="document.querySelectorAll('#sizeSelectorWrap .qv-size-btn').forEach(b => b.classList.remove('active')); this.classList.add('active'); selectedVariant='${s}';">
+                  ${s}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (currentProduct.colors && currentProduct.colors.length > 0) {
+        selectedColor = currentProduct.colors[0].name;
+        variantsHTML += `
+          <div class="qv-option-group" style="margin-top:16px;">
+            <label class="qv-option-label">Select Color:</label>
+            <div class="qv-colors-wrap" id="colorSelectorWrap">
+              ${currentProduct.colors.map((c, idx) => `
+                <button class="qv-color-btn ${idx === 0 ? 'active' : ''}" 
+                        style="background-color: ${c.hex};" 
+                        title="${c.name}"
+                        onclick="document.querySelectorAll('#colorSelectorWrap .qv-color-btn').forEach(b => b.classList.remove('active')); this.classList.add('active'); selectedColor='${c.name}'; if('${c.img}') document.getElementById('mainPdpImage').src='${c.img}';">
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      variantsWrap.innerHTML = variantsHTML;
+
+      // Quantity controls
+      const qtyInput = document.getElementById('pdpQtyInput');
+      document.getElementById('qtyMinusBtn').addEventListener('click', () => {
+        qtyInput.value = Math.max(1, parseInt(qtyInput.value, 10) - 1);
+      });
+      document.getElementById('qtyPlusBtn').addEventListener('click', () => {
+        qtyInput.value = parseInt(qtyInput.value, 10) + 1;
+      });
+
+      // Add to Cart Action
+      document.getElementById('pdpAddToCartBtn').addEventListener('click', () => {
+        const qty = parseInt(qtyInput.value, 10) || 1;
+        window.UPCOMER_STORE.addToCart(currentProduct, qty, selectedVariant, selectedColor);
+      });
+
+      // Buy Now Action (Add to cart & direct redirect to checkout)
+      document.getElementById('pdpBuyNowBtn').addEventListener('click', () => {
+        const qty = parseInt(qtyInput.value, 10) || 1;
+        window.UPCOMER_STORE.addToCart(currentProduct, qty, selectedVariant, selectedColor);
+        window.location.href = 'checkout.html';
+      });
+
+      // Tabs content
+      document.getElementById('tabDescFull').textContent = currentProduct.description;
+      const featList = document.getElementById('tabFeaturesList');
+      if (currentProduct.features && currentProduct.features.length > 0) {
+        featList.innerHTML = currentProduct.features.map(f => `<li>${f}</li>`).join('');
+      } else {
+        featList.innerHTML = `<li>Precision engineered for luxury comfort and peak performance</li><li>100% genuine guaranteed authentic product</li>`;
+      }
+
+      // Specs Table
+      const specsTable = document.getElementById('pdpSpecsTable');
+      if (currentProduct.specifications) {
+        specsTable.innerHTML = Object.entries(currentProduct.specifications).map(([key, val]) => `
+          <tr>
+            <th>${key}</th>
+            <td>${val}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Render Customer Reviews
+      renderReviews();
+
+      // Render Frequently Bought Together
+      renderFrequentlyBoughtBundle();
+
+      // Render Related Products
+      const related = window.UPCOMER_PRODUCTS.getRelatedProducts(currentProduct, 4);
+      const relGrid = document.getElementById('relatedProductsGrid');
+      if (relGrid) {
+        relGrid.innerHTML = related.map(p => window.UPCOMER_PRODUCTS.renderProductCardHTML(p)).join('');
+      }
+
+      // Tabs switching
+      document.querySelectorAll('.pdp-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pdp-tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.pdp-tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          const targetId = btn.getAttribute('data-tab');
+          document.getElementById(targetId)?.classList.add('active');
+        });
+      });
+    }
+
+    function renderReviews() {
+      const container = document.getElementById('customerReviewsList');
+      if (!container) return;
+
+      const defaultReviews = [
+        {
+          name: 'Marcus Sterling',
+          rating: 5,
+          date: 'August 24, 2026',
+          text: 'Superb quality and attention to detail. Arrived in just 2 days with flawless packaging. Fits perfectly and exceeded my expectations!'
+        },
+        {
+          name: 'Elena Rostova',
+          rating: 5,
+          date: 'August 18, 2026',
+          text: 'Hands down the best purchase I have made this year. High performance engineering and feels super premium in daily use.'
+        },
+        {
+          name: 'David Chen',
+          rating: 4,
+          date: 'August 10, 2026',
+          text: 'Great value for the price. Very comfortable and sleek design. Customer support was also helpful when I had a question on sizing.'
+        }
+      ];
+
+      // Check for user-submitted reviews in localStorage
+      const userReviewsKey = `upcomer_reviews_${currentProduct.id}`;
+      let storedReviews = [];
+      try {
+        const stored = localStorage.getItem(userReviewsKey);
+        if (stored) storedReviews = JSON.parse(stored);
+      } catch(e) {}
+
+      const allReviews = [...storedReviews, ...defaultReviews];
+
+      container.innerHTML = allReviews.map(r => `
+        <div style="background-color:var(--bg-surface-alt); padding:20px; border-radius:var(--radius-md); border:1px solid var(--border-light);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div>
+              <strong style="font-size:0.95rem;">${r.name}</strong>
+              <span style="font-size:0.75rem; color:var(--color-success); font-weight:700; margin-left:8px;">✓ Verified Buyer</span>
+            </div>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${r.date}</span>
+          </div>
+          <div class="card-stars" style="margin-bottom:8px;">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+          <p style="color:var(--text-main); font-size:0.92rem; line-height:1.5;">${r.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('reviewerName').value.trim();
+      const rating = parseInt(document.getElementById('reviewerRating').value, 10) || 5;
+      const text = document.getElementById('reviewerText').value.trim();
+
+      if (!name || !text) return;
+
+      const newReview = {
+        name,
+        rating,
+        date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+        text
+      };
+
+      const userReviewsKey = `upcomer_reviews_${currentProduct.id}`;
+      let stored = [];
+      try {
+        const raw = localStorage.getItem(userReviewsKey);
+        if (raw) stored = JSON.parse(raw);
+      } catch(e) {}
+
+      stored.unshift(newReview);
+      localStorage.setItem(userReviewsKey, JSON.stringify(stored));
+
+      window.UPCOMER_STORE.showToast('🎉 Thank you! Your review was submitted successfully.', 'success');
+      document.getElementById('writeReviewForm').reset();
+      renderReviews();
+    }
+
+    function renderFrequentlyBoughtBundle() {
+      const bundleSection = document.getElementById('frequentlyBoughtSection');
+      const container = document.getElementById('bundleContainer');
+      if (!bundleSection || !container) return;
+
+      const bundleItems = window.UPCOMER_PRODUCTS.getFrequentlyBoughtTogether(currentProduct);
+      if (bundleItems.length === 0) {
+        bundleSection.style.display = 'none';
+        return;
+      }
+
+      const allBundle = [currentProduct, ...bundleItems];
+      const totalPrice = allBundle.reduce((sum, item) => sum + item.price, 0);
+      const bundleDiscountPrice = totalPrice * 0.9; // 10% Bundle discount
+      const savings = totalPrice - bundleDiscountPrice;
+
+      container.innerHTML = `
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; flex:1;">
+          ${allBundle.map((p, idx) => `
+            <div style="display:flex; align-items:center; gap:14px;">
+              <a href="product.html?id=${p.id}" style="text-align:center; max-width:140px;">
+                <img src="${p.image}" alt="${p.name}" style="width:100px; height:100px; object-fit:cover; border-radius:var(--radius-sm); border:1px solid var(--border-light); margin-bottom:8px;">
+                <div style="font-size:0.8rem; font-weight:700; line-height:1.2; color:var(--text-main);">${p.name}</div>
+                <div style="font-size:0.85rem; font-weight:800; color:var(--color-accent); margin-top:4px;">$${p.price.toFixed(2)}</div>
+              </a>
+              ${idx < allBundle.length - 1 ? `<span style="font-size:1.5rem; font-weight:800; color:var(--text-light);">+</span>` : ''}
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="background-color:var(--bg-surface-alt); padding:24px; border-radius:var(--radius-md); border:1px solid var(--border-light); min-width:280px;">
+          <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">Bundle Special (Save 10%):</div>
+          <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:8px;">
+            <span style="font-size:1.6rem; font-weight:800; color:var(--color-accent);">$${bundleDiscountPrice.toFixed(2)}</span>
+            <span style="font-size:1rem; color:var(--text-light); text-decoration:line-through;">$${totalPrice.toFixed(2)}</span>
+          </div>
+          <div style="font-size:0.8rem; color:var(--color-success); font-weight:700; margin-bottom:16px;">You save $${savings.toFixed(2)} on this complete kit!</div>
+          <button class="btn btn-primary btn-block" onclick="addCompleteBundleToCart();">Add All ${allBundle.length} Items to Cart</button>
+        </div>
+      `;
+    }
+
+    function addCompleteBundleToCart() {
+      const bundleItems = window.UPCOMER_PRODUCTS.getFrequentlyBoughtTogether(currentProduct);
+      const allBundle = [currentProduct, ...bundleItems];
+      allBundle.forEach(item => {
+        window.UPCOMER_STORE.addToCart(item, 1);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initProductPage);
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="500" height="400">
+  <defs>
+    <radialGradient id="hpGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF6B35" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="250" cy="200" r="180" fill="url(#hpGlow)"/>
+  
+  <!-- Headband -->
+  <path d="M120 220 C110 80, 390 80, 380 220" stroke="#1E293B" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <path d="M140 210 C135 110, 365 110, 360 210" stroke="#334155" stroke-width="14" fill="none" stroke-linecap="round"/>
+  
+  <!-- Ear Cups Outer -->
+  <rect x="90" y="190" width="65" height="110" rx="32" fill="#0F172A"/>
+  <rect x="345" y="190" width="65" height="110" rx="32" fill="#0F172A"/>
+  
+  <!-- Ear Cushions -->
+  <rect x="135" y="200" width="30" height="90" rx="15" fill="#334155"/>
+  <rect x="335" y="200" width="30" height="90" rx="15" fill="#334155"/>
+  
+  <!-- Metallic Accents -->
+  <circle cx="122" cy="245" r="14" fill="#64748B"/>
+  <circle cx="378" cy="245" r="14" fill="#64748B"/>
+  <circle cx="122" cy="245" r="8" fill="#FF5252"/>
+  <circle cx="378" cy="245" r="8" fill="#FF5252"/>
+  
+  <!-- Brand Logo Emblem -->
+  <text x="122" y="249" font-family="sans-serif" font-weight="bold" font-size="8" fill="#FFFFFF" text-anchor="middle">JBL</text>
+  <text x="378" y="249" font-family="sans-serif" font-weight="bold" font-size="8" fill="#FFFFFF" text-anchor="middle">JBL</text>
+</svg>

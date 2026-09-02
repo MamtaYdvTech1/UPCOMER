@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240">
+  <rect width="300" height="240" rx="8" fill="#F8FAFC"/>
+  <!-- Puma Black Sneaker -->
+  <path d="M50 180 L250 180 C250 180, 245 150, 220 150 C200 150, 185 110, 140 100 C110 90, 80 110, 60 140 Z" fill="#0F172A"/>
+  <!-- White Sole -->
+  <path d="M45 180 L255 180 C260 180, 260 200, 250 205 L50 205 C40 205, 40 180, 45 180 Z" fill="#E2E8F0"/>
+  <!-- Laces & Accents -->
+  <path d="M120 115 L145 140 M130 110 L155 135 M140 105 L165 130" stroke="#64748B" stroke-width="3"/>
+  <path d="M75 145 C110 140, 170 155, 225 150" fill="none" stroke="#94A3B8" stroke-width="4"/>
+</svg>

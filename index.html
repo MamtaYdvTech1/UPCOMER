@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upcomer — Premium Modern E-Commerce Platform</title>
+  <meta name="description" content="Discover premium technology, designer fashion, athletic footwear, next-gen gaming, and smart living appliances at Upcomer. Free shipping on orders $75+.">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-theme="light">
+
+  <!-- ==========================================================================
+       1. TOP ANNOUNCEMENT BAR
+       ========================================================================== -->
+  <div class="announcement-bar" id="upcomerAnnouncement">
+    <div class="container announcement-inner">
+      <div class="announcement-text">
+        <span>🔥 <strong>Mega Sale</strong> — Up to 40% OFF Selected Items</span>
+        <span>|</span>
+        <span>🚚 <strong>Free Express Shipping</strong> on Orders $75+</span>
+        <a href="deals.html" class="announcement-link">Shop Deals Now →</a>
+      </div>
+      <button class="announcement-close-btn" aria-label="Dismiss Announcement">&times;</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       2. MASTER HEADER
+       ========================================================================== -->
+  <header class="master-header" id="masterHeader">
+    <div class="container master-header-container">
+      
+      <!-- Brand Logo + Mobile Hamburger -->
+      <div class="master-header-left">
+        <button class="hamburger-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <a href="index.html" class="master-brand" title="Upcomer Home">
+          <img src="assets/images/logo/upcomer-cropped-logo.png" alt="Upcomer Logo" class="brand-logo-img">
+        </a>
+      </div>
+
+      <!-- Master Search Bar with Real-Time Autocomplete -->
+      <div class="master-search-wrapper" id="masterSearchWrapper">
+        <form class="master-search-form" id="masterSearchForm" action="shop.html" method="GET" role="search">
+          <input type="text" class="master-search-input" id="globalSearchInput" name="q" placeholder="Search products, brands, categories..." autocomplete="off" aria-label="Search catalog">
+          <button type="button" class="search-clear-btn" aria-label="Clear search" style="display:none;">✕</button>
+          <button type="submit" class="master-search-submit" aria-label="Submit search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+        </form>
+        <div class="live-search-dropdown" style="display:none;"></div>
+      </div>
+
+      <!-- Right Header Actions -->
+      <div class="master-header-actions">
+        <!-- Theme Toggle -->
+        <button class="header-action-btn theme-header-btn" id="themeToggleBtn" type="button" title="Switch Light/Dark Mode" aria-label="Toggle theme">
+          <span class="theme-icon" id="headerThemeIcon">☀️</span>
+        </button>
+
+        <!-- Wishlist -->
+        <a href="wishlist.html" class="header-action-btn wishlist-header-btn" title="Saved Wishlist" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="action-badge badge-red global-wishlist-count" style="display:none;">0</span>
+        </a>
+
+        <!-- Cart -->
+        <a href="cart.html" class="header-action-btn cart-header-btn" id="headerCartBtn" title="Shopping Cart" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="action-badge global-cart-badge" style="display:none;">0</span>
+        </a>
+
+        <!-- Account -->
+        <div class="header-account-wrapper" id="headerAccountArea">
+          <!-- Dynamically populated by js/store.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Strip -->
+    <nav class="master-nav-strip">
+      <div class="container master-nav-container">
+        
+        <div class="master-nav-left">
+          <button class="nav-depts-btn desktop-only" id="openDeptsBtn" type="button" aria-expanded="false">
+            <div class="dept-hamburger-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span>All Departments</span>
+            <svg class="dept-arrow-icon" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l4 4 4-4"/></svg>
+          </button>
+
+          <div class="master-nav-links desktop-only">
+            <a href="index.html" class="nav-link-item active">Home</a>
+            <a href="shop.html" class="nav-link-item">Shop</a>
+            <a href="deals.html" class="nav-link-item deals-pill">🔥 Flash Deals</a>
+            <a href="track-order.html" class="nav-link-item">Track Order</a>
+          </div>
+        </div>
+
+        <div class="master-nav-support desktop-only">
+          <a href="tel:+18005558726" class="nav-support-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span><strong>Support:</strong> +1 (800) 555-UPCOMER</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- All Departments Mega Menu Dropdown -->
+      <div class="mega-menu-dropdown" id="allDeptsMegaMenu">
+        <div class="container">
+          <div class="mega-menu-grid">
+            
+            <div class="mega-col">
+              <h4 class="mega-col-title">⚡ Electronics</h4>
+              <ul class="mega-list">
+                <li><a href="shop.html?category=electronics&sub=headphones">Noise Cancelling Headphones</a></li>
+                <li><a href="shop.html?category=electronics&sub=laptops">Apple MacBooks & Laptops</a></li>
+                <li><a href="shop.html?category=electronics&sub=smartwatches">Apple Watch Series 9</a></li>
+                <li><a href="shop.html?category=electronics">All Audio & Gadgets</a></li>
+              </ul>
+            </div>
+
+            <div class="mega-col">
+              <h4 class="mega-col-title">✨ Fashion & Apparel</h4>
+              <ul class="mega-list">
+                <li><a href="shop.html?category=fashion&sub=coats">Wool Winter Overcoats</a></li>
+                <li><a href="shop.html?category=fashion&sub=coats">Zara Cream Trench Coats</a></li>
+                <li><a href="shop.html?category=fashion&sub=hoodies">Cozy Oversized Fleece Hoodies</a></li>
+                <li><a href="shop.html?category=fashion&sub=accessories">Ray-Ban Polarized Aviators</a></li>
+                <li><a href="shop.html?category=fashion&sub=accessories">Hermes Leather RFID Wallets</a></li>
+              </ul>
+            </div>
+
+            <div class="mega-col">
+              <h4 class="mega-col-title">👟 Athletic Footwear</h4>
+              <ul class="mega-list">
+                <li><a href="shop.html?category=footwear&sub=running">Nike Air Max Athletics</a></li>
+                <li><a href="shop.html?category=footwear&sub=running">Adidas Stealth Prime Boost</a></li>
+                <li><a href="shop.html?category=footwear&sub=high-tops">Puma Mid WTR High-Tops</a></li>
+                <li><a href="shop.html?category=footwear">All Footwear & Sneakers</a></li>
+              </ul>
+            </div>
+
+            <div class="mega-col">
+              <h4 class="mega-col-title">🎮 Next-Gen Gaming</h4>
+              <ul class="mega-list">
+                <li><a href="shop.html?category=gaming&sub=vr">Nebula VR Pro 4K Headsets</a></li>
+                <li><a href="shop.html?category=gaming&sub=controllers">Nova Pro Hall-Effect Gamepads</a></li>
+                <li><a href="shop.html?category=gaming">Esports Gear & Accessories</a></li>
+              </ul>
+            </div>
+
+            <div class="mega-col">
+              <h4 class="mega-col-title">☕ Home & Beauty</h4>
+              <ul class="mega-list">
+                <li><a href="shop.html?category=home-kitchen">Aura 15-Bar Espresso Machines</a></li>
+                <li><a href="shop.html?category=home-kitchen">Vortex 6L Rapid Air Fryers</a></li>
+                <li><a href="shop.html?category=beauty">Aurora Peptide Skincare Sets</a></li>
+                <li><a href="shop.html?category=fashion&sub=bags">North Face Tactical Backpacks</a></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+       3. HERO SLIDER SECTION
+       ========================================================================== -->
+  <section class="hero-slider-section" id="heroSlider">
+    <div class="hero-slider-track" id="heroSliderTrack">
+      
+      <!-- Slide 1: Audio Experience -->
+      <div class="hero-slide">
+        <div class="container">
+          <div class="hero-slide-grid">
+            <div class="hero-slide-content">
+              <span class="hero-pill-badge">🚀 Next-Gen Audio Experience</span>
+              <h1 class="hero-title">Upgrade Your Everyday Sound</h1>
+              <p class="hero-subtitle">Studio-grade active noise cancellation, 40-hour ultra-endurance battery, and lossless spatial audio.</p>
+              <div class="hero-features-list">
+                <span class="hero-feature-tag">🎧 Active Noise Cancellation</span>
+                <span class="hero-feature-tag">🔋 40-Hour Battery</span>
+                <span class="hero-feature-tag">⚡ Fast USB-C Charge</span>
+              </div>
+              <div class="hero-btn-group">
+                <a href="shop.html?category=electronics" class="btn btn-primary btn-lg">Shop Electronics →</a>
+                <a href="deals.html" class="btn btn-secondary btn-lg">Explore Flash Deals 🔥</a>
+              </div>
+            </div>
+            <div class="hero-image-showcase">
+              <div class="hero-image-aura"></div>
+              <div class="hero-product-img-wrap">
+                <img src="assets/images/banners/hero_headphones_hd.jpg" alt="Wireless Noise Cancelling Headphones" class="hero-product-img hero-screen-blend">
+                <div class="hero-floating-badge badge-top-right">🔥 -24% OFF</div>
+                <div class="hero-floating-badge">⭐ 4.9 · Best Seller</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Luxury Fashion & Outerwear -->
+      <div class="hero-slide">
+        <div class="container">
+          <div class="hero-slide-grid">
+            <div class="hero-slide-content">
+              <span class="hero-pill-badge">✨ Autumn & Winter Collection</span>
+              <h2 class="hero-title">Step Into Handcrafted Luxury</h2>
+              <p class="hero-subtitle">Double-breasted tailored wool overcoats, designer trench silhouettes, and water-repellent heavy cotton finish.</p>
+              <div class="hero-features-list">
+                <span class="hero-feature-tag">🧥 100% Organic Wool</span>
+                <span class="hero-feature-tag">💧 Water-Repellent Twill</span>
+                <span class="hero-feature-tag">✂️ Tailored Slim Fit</span>
+              </div>
+              <div class="hero-btn-group">
+                <a href="shop.html?category=fashion" class="btn btn-primary btn-lg">Shop Winter Fashion →</a>
+                <a href="shop.html?category=footwear" class="btn btn-secondary btn-lg">Explore Footwear</a>
+              </div>
+            </div>
+            <div class="hero-image-showcase">
+              <div class="hero-image-aura"></div>
+              <div class="hero-product-img-wrap">
+                <img src="assets/images/banners/hero_coat_hd.jpg" alt="Trendy Wool Winter Overcoat" class="hero-product-img hero-screen-blend">
+                <div class="hero-floating-badge badge-top-right">✨ Limited Stock</div>
+                <div class="hero-floating-badge">🏷️ $189.99 (Save $60)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Esports & Spatial Gaming -->
+      <div class="hero-slide">
+        <div class="container">
+          <div class="hero-slide-grid">
+            <div class="hero-slide-content">
+              <span class="hero-pill-badge">🎮 Esports & Spatial Computing</span>
+              <h2 class="hero-title">Level Up Your Gaming Setup</h2>
+              <p class="hero-subtitle">4K per-eye dual OLED pancake lenses, spatial audio passthrough, and zero-drift magnetic hall-effect competitive controllers.</p>
+              <div class="hero-features-list">
+                <span class="hero-feature-tag">🥽 4K Per-Eye OLED</span>
+                <span class="hero-feature-tag">🕹️ Anti-Drift Hall Joysticks</span>
+                <span class="hero-feature-tag">⚡ Ultra-Low Latency</span>
+              </div>
+              <div class="hero-btn-group">
+                <a href="shop.html?category=gaming" class="btn btn-primary btn-lg">Shop Gaming Gear →</a>
+                <a href="product.html?id=oculus-vr-005" class="btn btn-secondary btn-lg">View VR Headset</a>
+              </div>
+            </div>
+            <div class="hero-image-showcase">
+              <div class="hero-image-aura"></div>
+              <div class="hero-product-img-wrap">
+                <img src="assets/images/banners/hero_vr_hd.jpg" alt="Nebula VR Pro Spatial Headset" class="hero-product-img hero-screen-blend">
+                <div class="hero-floating-badge badge-top-right">⚡ Next-Gen</div>
+                <div class="hero-floating-badge">⭐ 4.9 · Tournament Pick</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Barista Kitchen Appliances -->
+      <div class="hero-slide">
+        <div class="container">
+          <div class="hero-slide-grid">
+            <div class="hero-slide-content">
+              <span class="hero-pill-badge">☕ Barista Culinary Excellence</span>
+              <h2 class="hero-title">Make Your Kitchen Smarter</h2>
+              <p class="hero-subtitle">Authentic 15-bar Italian pressure espresso machines with micro-foam steam frother and rapid thermo-block heating.</p>
+              <div class="hero-features-list">
+                <span class="hero-feature-tag">☕ 15-Bar Italian Pump</span>
+                <span class="hero-feature-tag">🥛 Micro-Foam Frother</span>
+                <span class="hero-feature-tag">⏱️ 3-Second Fast Heat</span>
+              </div>
+              <div class="hero-btn-group">
+                <a href="shop.html?category=home-kitchen" class="btn btn-primary btn-lg">Explore Kitchen Gear →</a>
+                <a href="product.html?id=aura-espresso-013" class="btn btn-secondary btn-lg">View Espresso Machine</a>
+              </div>
+            </div>
+            <div class="hero-image-showcase">
+              <div class="hero-image-aura"></div>
+              <div class="hero-product-img-wrap">
+                <img src="assets/images/banners/hero_espresso_hd.jpg" alt="Aura Precision Espresso Machine" class="hero-product-img hero-screen-blend">
+                <div class="hero-floating-badge badge-top-right">🎁 Free Pitcher</div>
+                <div class="hero-floating-badge">☕ Cafe-Grade Brew</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button class="hero-arrow-btn prev" id="heroPrevBtn" aria-label="Previous slide">&#10094;</button>
+    <button class="hero-arrow-btn next" id="heroNextBtn" aria-label="Next slide">&#10095;</button>
+
+    <!-- Pagination Dots -->
+    <div class="hero-pagination-dots" id="heroDots">
+      <span class="hero-dot active" data-index="0"></span>
+      <span class="hero-dot" data-index="1"></span>
+      <span class="hero-dot" data-index="2"></span>
+      <span class="hero-dot" data-index="3"></span>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4. TRUST / SERVICE STRIP
+       ========================================================================== -->
+  <section class="trust-strip-section">
+    <div class="container">
+      <div class="trust-grid">
+        
+        <div class="trust-card">
+          <div class="trust-icon-box">🚚</div>
+          <div>
+            <h4 class="trust-card-title">Free Express Shipping</h4>
+            <p class="trust-card-desc">On all qualified orders over $75</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon-box">🔒</div>
+          <div>
+            <h4 class="trust-card-title">100% Secure Payments</h4>
+            <p class="trust-card-desc">256-bit encrypted checkout</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon-box">↩</div>
+          <div>
+            <h4 class="trust-card-title">30-Day Hassle-Free Returns</h4>
+            <p class="trust-card-desc">Instant refunds & free exchanges</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon-box">🎧</div>
+          <div>
+            <h4 class="trust-card-title">24/7 Dedicated Support</h4>
+            <p class="trust-card-desc">Real human customer assistance</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5. SHOP BY CATEGORY
+       ========================================================================== -->
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-subtitle">Curated collections crafted for every lifestyle need</p>
+        </div>
+        <a href="categories.html" class="section-link">View All Departments →</a>
+      </div>
+
+      <div class="categories-grid" id="categoriesGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       6. FLASH DEALS SECTION
+       ========================================================================== -->
+  <section class="section-wrap flash-deals-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div class="flash-header-wrap">
+          <div>
+            <h2 class="section-title">🔥 Flash Deals</h2>
+            <p class="section-subtitle">Limited-quantity discounts ending soon</p>
+          </div>
+          <div class="flash-countdown">
+            <span style="font-size:0.85rem; font-weight:700; color:var(--text-muted); margin-right:4px;">ENDS IN:</span>
+            <div class="countdown-box" id="dealHours">18</div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-box" id="dealMins">42</div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-box" id="dealSecs">30</div>
+          </div>
+        </div>
+        <a href="deals.html" class="section-link">See All Deals →</a>
+      </div>
+
+      <div class="products-grid" id="flashDealsGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       7. BEST SELLERS & CATEGORY TABS
+       ========================================================================== -->
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Best Sellers</h2>
+          <p class="section-subtitle">Most-loved products ranked by customer satisfaction</p>
+        </div>
+        
+        <div class="tabs-header-wrap" id="bestSellerTabs">
+          <button class="filter-tab-btn active" data-cat="all">All Products</button>
+          <button class="filter-tab-btn" data-cat="Electronics">Electronics</button>
+          <button class="filter-tab-btn" data-cat="Fashion">Fashion</button>
+          <button class="filter-tab-btn" data-cat="Footwear">Footwear</button>
+          <button class="filter-tab-btn" data-cat="Gaming">Gaming</button>
+          <button class="filter-tab-btn" data-cat="Home & Kitchen">Home</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="bestSellersGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       8. FEATURE BANNER PROMO
+       ========================================================================== -->
+  <section class="section-wrap" style="padding-top:0;">
+    <div class="container">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:24px;">
+        
+        <!-- MacBook Air Promo Banner -->
+        <div class="promo-feature-card">
+          <div style="position: relative; z-index: 2; max-width: 320px;">
+            <span style="color: var(--color-accent); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;">⚡ Next-Gen Computing</span>
+            <h3 style="font-size: 1.85rem; margin: 8px 0 12px; color: #ffffff; font-weight: 800;">Apple M3 MacBook Air</h3>
+            <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 22px; line-height: 1.55;">Up to 18 hours battery life with liquid retina display and silent fanless design.</p>
+            <a href="product.html?id=apple-macbook-m3-008" class="btn btn-primary btn-sm">Shop Now →</a>
+          </div>
+          <img src="assets/images/banners/promo_macbook_hd.jpg" alt="Apple MacBook Air M3" class="promo-feature-img" onerror="this.src='assets/images/products/macbook_laptop.jpg'">
+        </div>
+
+        <!-- Sony WH-1000XM5 Promo Banner -->
+        <div class="promo-feature-card">
+          <div style="position: relative; z-index: 2; max-width: 320px;">
+            <span style="color: var(--color-accent); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;">🎧 Studio Sound Experience</span>
+            <h3 style="font-size: 1.85rem; margin: 8px 0 12px; color: #ffffff; font-weight: 800;">Sony WH-1000XM5</h3>
+            <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 22px; line-height: 1.55;">Dual-processor ANC with 8 beamforming AI mics and ultra-soft memory foam.</p>
+            <a href="product.html?id=sony-wh1000xm5-006" class="btn btn-primary btn-sm">Discover ANC →</a>
+          </div>
+          <img src="assets/images/banners/hero_headphones_hd.jpg" alt="Sony WH-1000XM5 Headphones" class="promo-feature-img" onerror="this.src='assets/images/products/black_headphones.jpg'">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       9. NEW ARRIVALS
+       ========================================================================== -->
+  <section class="section-wrap" style="background-color: var(--bg-surface-alt);">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">✨ New Arrivals</h2>
+          <p class="section-subtitle">Freshly dropped innovations, tech gadgets, and designer wear</p>
+        </div>
+        <a href="shop.html?tag=new" class="section-link">View All New Arrivals →</a>
+      </div>
+
+      <div class="products-grid" id="newArrivalsGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       10. TRENDING PRODUCTS
+       ========================================================================== -->
+  <section class="section-wrap">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">🔥 Trending This Week</h2>
+          <p class="section-subtitle">Hot items experiencing rapid demand across all categories</p>
+        </div>
+        <a href="shop.html?tag=trending" class="section-link">Explore Trending →</a>
+      </div>
+
+      <div class="products-grid" id="trendingGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       11. RECENTLY VIEWED (Dynamic from LocalStorage)
+       ========================================================================== -->
+  <section class="section-wrap" id="recentlyViewedSection" style="display:none; background-color: var(--bg-surface-alt);">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Recently Viewed</h2>
+          <p class="section-subtitle">Pick up right where you left off</p>
+        </div>
+      </div>
+      <div class="products-grid" id="recentlyViewedGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       11. NEWSLETTER SECTION
+       ========================================================================== -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <h2>Get the Best Deals First</h2>
+          <p>Subscribe for exclusive VIP promotions, product launches, and an instant 10% welcome coupon.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); window.UPCOMER_STORE.subscribeNewsletter(document.getElementById('newsletterEmailInput').value);">
+          <input type="email" id="newsletterEmailInput" class="newsletter-input" placeholder="Enter your email address..." required aria-label="Newsletter email">
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       12. MASTER FOOTER
+       ========================================================================== -->
+  <footer class="master-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Brand Column -->
+        <div class="footer-col">
+          <img src="assets/images/logo/upcomer-cropped-logo.png" alt="Upcomer" class="footer-logo-img">
+          <p class="footer-desc">Upcomer is your premium modern shopping platform for cutting-edge technology, luxury apparel, footwear, and smart home appliances.</p>
+          <div class="footer-socials">
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn x-twitter" title="Follow on X (Twitter)" aria-label="X (Twitter)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram" title="Follow on Instagram" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn facebook" title="Like on Facebook" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn youtube" title="Subscribe on YouTube" aria-label="YouTube">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn linkedin" title="Connect on LinkedIn" aria-label="LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Shop Links -->
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="deals.html">Flash Deals</a></li>
+            <li><a href="shop.html?tag=bestseller">Best Sellers</a></li>
+            <li><a href="shop.html?tag=new">New Arrivals</a></li>
+            <li><a href="shop.html?tag=trending">Trending</a></li>
+          </ul>
+        </div>
+
+        <!-- Departments -->
+        <div class="footer-col">
+          <h4>Departments</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=electronics">Electronics</a></li>
+            <li><a href="shop.html?category=fashion">Fashion & Apparel</a></li>
+            <li><a href="shop.html?category=footwear">Footwear</a></li>
+            <li><a href="shop.html?category=gaming">Gaming & VR</a></li>
+            <li><a href="shop.html?category=home-kitchen">Home & Kitchen</a></li>
+            <li><a href="shop.html?category=beauty">Beauty & Care</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="track-order.html">Track Order</a></li>
+            <li><a href="orders.html">Order History</a></li>
+            <li><a href="account.html">Help & FAQ</a></li>
+            <li><a href="cart.html">Shipping Policy</a></li>
+            <li><a href="account.html">Returns & Refunds</a></li>
+          </ul>
+        </div>
+
+        <!-- Account -->
+        <div class="footer-col">
+          <h4>My Account</h4>
+          <ul class="footer-links">
+            <li><a href="account.html">Account Dashboard</a></li>
+            <li><a href="wishlist.html">Saved Wishlist</a></li>
+            <li><a href="addresses.html">Saved Addresses</a></li>
+            <li><a href="cart.html">View Shopping Cart</a></li>
+            <li><a href="login.html">Sign In / Register</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Upcomer Inc. All rights reserved. Built with precision and performance.</div>
+        <div class="footer-legal-links">
+          <a href="account.html">Privacy Policy</a>
+          <a href="account.html">Terms of Service</a>
+          <a href="account.html">Cookie Preferences</a>
+          <a href="account.html">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">↑</button>
+
+  <!-- Master JavaScript Modules -->
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    // Homepage Interactive Dynamic Initializer
+    function initHomePage() {
+      // 1. Render Categories
+      if (window.UPCOMER_PRODUCTS) {
+        const categories = window.UPCOMER_PRODUCTS.getAllCategories();
+        const catGrid = document.getElementById('categoriesGrid');
+        if (catGrid) {
+          catGrid.innerHTML = categories.map(c => `
+            <a href="shop.html?category=${encodeURIComponent(c.name)}" class="category-card">
+              <div class="cat-img-wrap">
+                <img src="${c.image}" alt="${c.name}" class="cat-img" loading="lazy">
+              </div>
+              <h3 class="cat-name">${c.name}</h3>
+              <span class="cat-count">${c.count} Products</span>
+            </a>
+          `).join('');
+        }
+
+        // 2. Render Flash Deals
+        const deals = window.UPCOMER_PRODUCTS.getFlashDeals().slice(0, 4);
+        const flashGrid = document.getElementById('flashDealsGrid');
+        if (flashGrid) {
+          flashGrid.innerHTML = deals.map(p => window.UPCOMER_PRODUCTS.renderProductCardHTML(p, { showQuickAdd: false })).join('');
+        }
+
+        // 3. Render Best Sellers
+        function renderBestSellers(cat = 'all') {
+          const prods = window.UPCOMER_PRODUCTS.getProductsByCategory(cat);
+          const bsGrid = document.getElementById('bestSellersGrid');
+          if (bsGrid) {
+            bsGrid.innerHTML = prods.slice(0, 8).map(p => window.UPCOMER_PRODUCTS.renderProductCardHTML(p, { showQuickAdd: false })).join('');
+          }
+        }
+        renderBestSellers('all');
+
+        // Category tab switcher
+        document.querySelectorAll('#bestSellerTabs .filter-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#bestSellerTabs .filter-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderBestSellers(btn.getAttribute('data-cat'));
+          });
+        });
+
+        // 4. Render New Arrivals
+        const newArrivals = window.UPCOMER_PRODUCTS.getNewArrivals ? window.UPCOMER_PRODUCTS.getNewArrivals().slice(0, 4) : window.UPCOMER_PRODUCTS.getAllProducts().slice(0, 4);
+        const arrivalsGrid = document.getElementById('newArrivalsGrid');
+        if (arrivalsGrid) {
+          arrivalsGrid.innerHTML = newArrivals.map(p => window.UPCOMER_PRODUCTS.renderProductCardHTML(p, { showQuickAdd: false })).join('');
+        }
+
+        // 5. Render Trending
+        const trending = window.UPCOMER_PRODUCTS.getTrendingProducts().slice(0, 4);
+        const trendingGrid = document.getElementById('trendingGrid');
+        if (trendingGrid) {
+          trendingGrid.innerHTML = trending.map(p => window.UPCOMER_PRODUCTS.renderProductCardHTML(p, { showQuickAdd: false })).join('');
+        }
+      }
+
+      // 6. Render Recently Viewed
+      if (window.UPCOMER_STORE && window.UPCOMER_PRODUCTS) {
+        const recentIds = window.UPCOMER_STORE.getRecentlyViewed();
+        if (recentIds && recentIds.length > 0) {
+          const recentProds = recentIds.map(id => window.UPCOMER_PRODUCTS.getProductById(id)).filter(Boolean).slice(0, 4);
+          if (recentProds.length > 0) {
+            const rvSection = document.getElementById('recentlyViewedSection');
+            const rvGrid = document.getElementById('recentlyViewedGrid');
+            if (rvSection && rvGrid) {
+              rvGrid.innerHTML = recentProds.map(p => window.UPCOMER_PRODUCTS.renderProductCardHTML(p, { showQuickAdd: false })).join('');
+              rvSection.style.display = 'block';
+            }
+          }
+        }
+      }
+
+      // 7. Hero Slider Continuous Autoplay (3-4 Slides)
+      let currentSlide = 0;
+      const slidesCount = 4;
+      const track = document.getElementById('heroSliderTrack');
+      const dots = document.querySelectorAll('#heroDots .hero-dot');
+      const slides = document.querySelectorAll('.hero-slide');
+      let autoSlideTimer = null;
+
+      function goToSlide(idx) {
+        currentSlide = (idx + slidesCount) % slidesCount;
+        if (track) {
+          track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active-slide', i === currentSlide);
+        });
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === currentSlide);
+        });
+      }
+
+      // Initialize first slide as active
+      if (slides.length > 0) {
+        slides[0].classList.add('active-slide');
+      }
+
+      function startAutoSlide() {
+        if (autoSlideTimer) clearInterval(autoSlideTimer);
+        autoSlideTimer = setInterval(() => {
+          goToSlide(currentSlide + 1);
+        }, 3500);
+      }
+
+      document.getElementById('heroNextBtn')?.addEventListener('click', () => {
+        goToSlide(currentSlide + 1);
+        startAutoSlide();
+      });
+
+      document.getElementById('heroPrevBtn')?.addEventListener('click', () => {
+        goToSlide(currentSlide - 1);
+        startAutoSlide();
+      });
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          const idx = parseInt(dot.getAttribute('data-index'), 10);
+          goToSlide(idx);
+          startAutoSlide();
+        });
+      });
+
+      startAutoSlide();
+
+      // 8. Live Deal Timer Countdown
+      function updateDealTimer() {
+        const now = new Date();
+        const endOfDay = new Date();
+        endOfDay.setHours(23, 59, 59, 999);
+        const diff = endOfDay - now;
+
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / 1000 / 60) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        const hEl = document.getElementById('dealHours');
+        const mEl = document.getElementById('dealMins');
+        const sEl = document.getElementById('dealSecs');
+
+        if (hEl) hEl.textContent = String(h).padStart(2, '0');
+        if (mEl) mEl.textContent = String(m).padStart(2, '0');
+        if (sEl) sEl.textContent = String(s).padStart(2, '0');
+      }
+      setInterval(updateDealTimer, 1000);
+      updateDealTimer();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initHomePage);
+    } else {
+      initHomePage();
+    }
+  </script>
+</body>
+</html>

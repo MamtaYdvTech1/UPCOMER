@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" rx="12" fill="#F0F4F8"/>
+  <!-- Laptop Base -->
+  <rect x="80" y="200" width="240" height="14" rx="4" fill="#94A3B8"/>
+  <path d="M160 200 L240 200 L235 206 L165 206 Z" fill="#64748B"/>
+  <!-- Laptop Screen Frame -->
+  <rect x="100" y="80" width="200" height="120" rx="8" fill="#1E293B"/>
+  <!-- Screen Display with Colorful Graphic -->
+  <rect x="108" y="88" width="184" height="104" rx="4" fill="#0F172A"/>
+  <path d="M108 150 Q160 110 210 140 T292 120 L292 192 L108 192 Z" fill="url(#screenGrad)"/>
+  <defs>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="50%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <!-- Wireless Mouse -->
+  <ellipse cx="330" cy="210" rx="15" ry="22" fill="#334155"/>
+  <line x1="330" y1="190" x2="330" y2="202" stroke="#64748B" stroke-width="2"/>
+</svg>

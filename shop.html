@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop All Products — Upcomer Store</title>
+  <meta name="description" content="Browse the full catalog of high-performance tech gadgets, premium outerwear, athletic footwear, and smart home appliances on Upcomer.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-theme="light">
+
+  <!-- ==========================================================================
+       TOP ANNOUNCEMENT BAR
+       ========================================================================== -->
+  <div class="announcement-bar" id="upcomerAnnouncement">
+    <div class="container announcement-inner">
+      <div class="announcement-text">
+        <span>🔥 <strong>Mega Sale</strong> — Up to 40% OFF Selected Items</span>
+        <span>|</span>
+        <span>🚚 <strong>Free Express Shipping</strong> on Orders $75+</span>
+        <a href="deals.html" class="announcement-link">Shop Deals Now →</a>
+      </div>
+      <button class="announcement-close-btn" aria-label="Dismiss Announcement">&times;</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MASTER HEADER
+       ========================================================================== -->
+  <header class="master-header" id="masterHeader">
+    <div class="container master-header-container">
+      
+      <div class="master-header-left">
+        <button class="hamburger-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <a href="index.html" class="master-brand" title="Upcomer Home">
+          <img src="assets/images/logo/upcomer-cropped-logo.png" alt="Upcomer Logo" class="brand-logo-img">
+        </a>
+      </div>
+
+      <div class="master-search-wrapper" id="masterSearchWrapper">
+        <form class="master-search-form" id="masterSearchForm" action="shop.html" method="GET" role="search">
+          <input type="text" class="master-search-input" id="globalSearchInput" name="q" placeholder="Search products, brands, categories..." autocomplete="off" aria-label="Search catalog">
+          <button type="button" class="search-clear-btn" aria-label="Clear search" style="display:none;">✕</button>
+          <button type="submit" class="master-search-submit" aria-label="Submit search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+        </form>
+        <div class="live-search-dropdown" style="display:none;"></div>
+      </div>
+
+      <div class="master-header-actions">
+        <button class="header-action-btn theme-header-btn" id="themeToggleBtn" type="button" title="Switch Light/Dark Mode" aria-label="Toggle theme">
+          <span class="theme-icon" id="headerThemeIcon">☀️</span>
+        </button>
+
+        <a href="wishlist.html" class="header-action-btn wishlist-header-btn" title="Saved Wishlist" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="action-badge badge-red global-wishlist-count" style="display:none;">0</span>
+        </a>
+
+        <a href="cart.html" class="header-action-btn cart-header-btn" id="headerCartBtn" title="Shopping Cart" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="action-badge global-cart-badge" style="display:none;">0</span>
+        </a>
+
+        <div class="header-account-wrapper" id="headerAccountArea"></div>
+      </div>
+    </div>
+
+    <!-- Navigation Strip -->
+    <nav class="master-nav-strip">
+      <div class="container master-nav-container">
+        
+        <div class="master-nav-left">
+          <!-- All Departments Trigger -->
+          <button class="nav-depts-btn desktop-only" id="openDeptsBtn" type="button" aria-expanded="false">
+            <div class="dept-hamburger-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span>All Departments</span>
+            <svg class="dept-arrow-icon" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l4 4 4-4"/></svg>
+          </button>
+
+          <div class="master-nav-links desktop-only">
+            <a href="index.html" class="nav-link-item">Home</a>
+            <a href="shop.html" class="nav-link-item active">Shop</a>
+            <a href="deals.html" class="nav-link-item deals-pill">🔥 Flash Deals</a>
+            <a href="track-order.html" class="nav-link-item">Track Order</a>
+          </div>
+        </div>
+
+        <div class="master-nav-support desktop-only">
+          <a href="tel:+18005558726" class="nav-support-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span><strong>Support:</strong> +1 (800) 555-UPCOMER</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Mega Menu Dropdown -->
+      <div class="mega-menu-dropdown" id="allDeptsMegaMenu">
+        <div class="container">
+          <div class="mega-menu-grid">
+            <div class="mega-col">
+              <h4 class="mega-col-title">⚡ Electronics</h4>
+              <ul class="mega-list">
+                <li><a href="shop.html?category=electronics&sub=headphones">Noise Cancelling Headphones</a></li>
+                <li><a href="shop.html?category=electronics&sub=laptops">Apple MacBooks & Laptops</a></li>
+                <li><a href="shop.html?category=electronics&sub=smartwatches">Apple Watch Series 9</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4 class="mega-col-title">✨ Fashion</h4>
+              <ul class="mega-list">
+                <li><a href="shop.html?category=fashion&sub=coats">Tailored Wool Coats</a></li>
+                <li><a href="shop.html?category=fashion&sub=hoodies">Oversized Fleece Hoodies</a></li>
+                <li><a href="shop.html?category=fashion&sub=accessories">Ray-Ban Sunglasses & Wallets</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4 class="mega-col-title">👟 Footwear</h4>
+              <ul class="mega-list">
+                <li><a href="shop.html?category=footwear&sub=running">Nike Air Max Athletics</a></li>
+                <li><a href="shop.html?category=footwear&sub=running">Adidas Stealth Boost</a></li>
+                <li><a href="shop.html?category=footwear&sub=high-tops">Puma Desert Tan High-Tops</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4 class="mega-col-title">🎮 Gaming</h4>
+              <ul class="mega-list">
+                <li><a href="shop.html?category=gaming&sub=vr">Nebula VR Pro 4K Headsets</a></li>
+                <li><a href="shop.html?category=gaming&sub=controllers">Nova Pro RGB Esports Controllers</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4 class="mega-col-title">☕ Home & Living</h4>
+              <ul class="mega-list">
+                <li><a href="shop.html?category=home-kitchen">Aura 15-Bar Espresso Machines</a></li>
+                <li><a href="shop.html?category=home-kitchen">Vortex Rapid Air Fryers</a></li>
+                <li><a href="shop.html?category=beauty">Aurora Peptide Skincare Sets</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+       SHOP CATALOG CONTENT
+       ========================================================================== -->
+  <main class="container" style="padding-top: 30px; padding-bottom: 60px;">
+    
+    <!-- Breadcrumb -->
+    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">
+      <a href="index.html">Home</a> &nbsp;/&nbsp; <span style="color:var(--text-main); font-weight:600;">Shop Catalog</span>
+    </div>
+
+    <div class="shop-layout">
+      
+      <!-- Filter Sidebar -->
+      <aside class="shop-sidebar">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+          <h3 style="font-size:1.15rem; font-weight:800;">Filters</h3>
+          <button id="clearAllFiltersBtn" style="font-size:0.82rem; color:var(--color-accent); font-weight:700;">Clear All</button>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-group">
+          <h4 class="filter-title">Department</h4>
+          <ul class="filter-list" id="categoryFilterList">
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="cat" value="all" checked> All Departments</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="cat" value="Electronics"> Electronics</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="cat" value="Fashion"> Fashion</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="cat" value="Footwear"> Footwear</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="cat" value="Gaming"> Gaming</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="cat" value="Home & Kitchen"> Home & Kitchen</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="cat" value="Beauty"> Beauty</label></li>
+          </ul>
+        </div>
+
+        <!-- Price Slider -->
+        <div class="filter-group">
+          <h4 class="filter-title">Price Range</h4>
+          <input type="range" class="price-range-slider" id="priceRangeSlider" min="30" max="1500" value="1500" step="10">
+          <div class="price-range-values">
+            <span>$30</span>
+            <span id="priceRangeValue">Up to $1500</span>
+          </div>
+        </div>
+
+        <!-- Brands Filter -->
+        <div class="filter-group">
+          <h4 class="filter-title">Brand</h4>
+          <ul class="filter-list" id="brandFilterList">
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Apple"> Apple</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Nike"> Nike</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Sony"> Sony</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Adidas"> Adidas</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Puma"> Puma</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="brand" value="JBL"> JBL</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Zara"> Zara</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Aura"> Aura</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Ray-Ban"> Ray-Ban</label></li>
+          </ul>
+        </div>
+
+        <!-- Rating Filter -->
+        <div class="filter-group">
+          <h4 class="filter-title">Minimum Rating</h4>
+          <ul class="filter-list">
+            <li><label class="filter-checkbox-label"><input type="radio" name="minRating" value="0" checked> Any Rating</label></li>
+            <li><label class="filter-checkbox-label"><input type="radio" name="minRating" value="4.8"> ★ 4.8 & above</label></li>
+            <li><label class="filter-checkbox-label"><input type="radio" name="minRating" value="4.5"> ★ 4.5 & above</label></li>
+          </ul>
+        </div>
+
+        <!-- Availability -->
+        <div class="filter-group">
+          <h4 class="filter-title">Availability</h4>
+          <ul class="filter-list">
+            <li><label class="filter-checkbox-label"><input type="checkbox" id="inStockOnlyCheckbox"> In Stock Only</label></li>
+            <li><label class="filter-checkbox-label"><input type="checkbox" id="dealsOnlyCheckbox"> On Sale / Discounted</label></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Products Catalog Area -->
+      <section>
+        <!-- Shop Controls Bar -->
+        <div class="shop-controls-bar">
+          <div class="shop-results-count" id="shopResultsCount">
+            Showing all products
+          </div>
+
+          <div class="shop-sort-wrap">
+            <label for="shopSortSelect" style="font-size:0.88rem; font-weight:700; color:var(--text-muted);">Sort By:</label>
+            <select class="shop-select" id="shopSortSelect">
+              <option value="featured">Featured / Popular</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="reviews">Most Reviewed</option>
+              <option value="discount">Biggest Discount</option>
+              <option value="newest">Newest Arrivals</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Filter Chips -->
+        <div class="active-filter-chips" id="activeFilterChips"></div>
+
+        <!-- Product Grid -->
+        <div class="products-grid" id="shopProductsGrid" style="margin-top:20px;">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="shopEmptyState" style="display:none; text-align:center; padding:60px 20px; background-color:var(--bg-surface); border-radius:var(--radius-lg); border:1px solid var(--border-light);">
+          <div style="font-size:3rem; margin-bottom:12px;">🔍</div>
+          <h3 style="font-size:1.4rem; font-weight:800; margin-bottom:8px;">No products match your selected filters</h3>
+          <p style="color:var(--text-muted); margin-bottom:20px;">Try adjusting your search query, price slider, or department selection.</p>
+          <button class="btn btn-primary" onclick="resetFilters();">Reset All Filters</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MASTER FOOTER
+       ========================================================================== -->
+  <footer class="master-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="assets/images/logo/upcomer-cropped-logo.png" alt="Upcomer" class="footer-logo-img">
+          <p class="footer-desc">Upcomer is your premier multi-view shopping platform for technology, athletic footwear, luxury outerwear, and smart living.</p>
+          <div class="footer-socials">
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn x-twitter" title="Follow on X (Twitter)" aria-label="X (Twitter)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram" title="Follow on Instagram" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn facebook" title="Like on Facebook" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn youtube" title="Subscribe on YouTube" aria-label="YouTube">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn linkedin" title="Connect on LinkedIn" aria-label="LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="deals.html">Flash Deals</a></li>
+            <li><a href="shop.html?tag=bestseller">Best Sellers</a></li>
+            <li><a href="shop.html?tag=new">New Arrivals</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="track-order.html">Track Order</a></li>
+            <li><a href="orders.html">Order History</a></li>
+            <li><a href="account.html">Help & FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>My Account</h4>
+          <ul class="footer-links">
+            <li><a href="account.html">Account Dashboard</a></li>
+            <li><a href="wishlist.html">Saved Wishlist</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="account.html">Privacy Policy</a></li>
+            <li><a href="account.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Upcomer Inc. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    let currentCategory = 'all';
+    let currentMaxPrice = 1500;
+    let currentBrands = [];
+    let currentMinRating = 0;
+    let inStockOnly = false;
+    let dealsOnly = false;
+    let currentSort = 'featured';
+    let searchQuery = '';
+    let currentTag = '';
+
+    function parseURLParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('q')) searchQuery = params.get('q');
+      if (params.get('category')) currentCategory = params.get('category');
+      if (params.get('brand')) currentBrands = [params.get('brand')];
+      if (params.get('tag')) currentTag = params.get('tag').toLowerCase();
+
+      // Sync inputs with URL params
+      if (searchQuery) {
+        const inp = document.getElementById('globalSearchInput');
+        if (inp) inp.value = searchQuery;
+      }
+      
+      const catCheck = document.querySelector(`input[name="cat"][value="${currentCategory}"]`);
+      if (catCheck) {
+        document.querySelectorAll('input[name="cat"]').forEach(c => c.checked = false);
+        catCheck.checked = true;
+      }
+
+      // Update Page Title based on tag
+      const pageTitle = document.querySelector('.shop-header-title');
+      const pageDesc = document.querySelector('.shop-header-desc');
+      if (currentTag === 'new' && pageTitle) {
+        pageTitle.textContent = '✨ New Arrivals';
+        if (pageDesc) pageDesc.textContent = 'Explore the latest gear, fashion releases, and tech innovations just landed at Upcomer.';
+      } else if (currentTag === 'bestseller' && pageTitle) {
+        pageTitle.textContent = '⭐ Best Sellers';
+        if (pageDesc) pageDesc.textContent = 'Our top-rated customer favorites and verified best selling products across all categories.';
+      } else if (currentTag === 'trending' && pageTitle) {
+        pageTitle.textContent = '🔥 Trending Right Now';
+        if (pageDesc) pageDesc.textContent = 'Most popular items experiencing rapid demand and viral popularity this week.';
+      }
+    }
+
+    function filterAndRenderCatalog() {
+      let list = window.UPCOMER_PRODUCTS.getAllProducts();
+
+      // Tag filter (New, Best Seller, Trending)
+      if (currentTag === 'new') {
+        list = list.filter(p => p.isNew || p.badge?.toLowerCase().includes('new') || p.badge?.toLowerCase().includes('arrival'));
+      } else if (currentTag === 'bestseller') {
+        list = list.filter(p => p.isBestSeller || p.badge?.toLowerCase().includes('best') || p.rating >= 4.8);
+      } else if (currentTag === 'trending') {
+        list = list.filter(p => p.isTrending || p.badge?.toLowerCase().includes('hot') || p.badge?.toLowerCase().includes('trend') || p.reviews > 800);
+      }
+
+      // Search Query
+      if (searchQuery) {
+        list = window.UPCOMER_PRODUCTS.searchProducts(searchQuery);
+      }
+
+      // Category
+      if (currentCategory && currentCategory !== 'all') {
+        list = list.filter(p => p.category.toLowerCase() === currentCategory.toLowerCase() || 
+          (p.category.toLowerCase().replace('&', '').replace(/\s+/g, '-') === currentCategory.toLowerCase().replace('&', '').replace(/\s+/g, '-')));
+      }
+
+      // Max Price
+      list = list.filter(p => p.price <= currentMaxPrice);
+
+      // Brands
+      if (currentBrands.length > 0) {
+        list = list.filter(p => currentBrands.includes(p.brand));
+      }
+
+      // Rating
+      if (currentMinRating > 0) {
+        list = list.filter(p => p.rating >= currentMinRating);
+      }
+
+      // In Stock
+      if (inStockOnly) {
+        list = list.filter(p => p.stock > 0);
+      }
+
+      // Deals Only
+      if (dealsOnly) {
+        list = list.filter(p => p.isDeal || p.discount > 0);
+      }
+
+      // Sort
+      list = window.UPCOMER_PRODUCTS.sortProducts(list, currentSort);
+
+      // Render
+      const grid = document.getElementById('shopProductsGrid');
+      const countEl = document.getElementById('shopResultsCount');
+      const emptyEl = document.getElementById('shopEmptyState');
+
+      let tagLabel = currentTag ? ` (${currentTag.toUpperCase()})` : '';
+      if (countEl) countEl.innerHTML = `Showing <strong>${list.length}</strong> products ${searchQuery ? `matching "<strong>${searchQuery}</strong>"` : tagLabel}`;
+
+      if (list.length === 0) {
+        if (grid) grid.style.display = 'none';
+        if (emptyEl) emptyEl.style.display = 'block';
+      } else {
+        if (grid) {
+          grid.style.display = 'grid';
+          grid.innerHTML = list.map(p => window.UPCOMER_PRODUCTS.renderProductCardHTML(p, { showAddToCart: true })).join('');
+        }
+        if (emptyEl) emptyEl.style.display = 'none';
+      }
+
+      renderActiveChips();
+    }
+
+    function renderActiveChips() {
+      const container = document.getElementById('activeFilterChips');
+      if (!container) return;
+
+      let chips = [];
+      if (searchQuery) chips.push({ label: `Query: "${searchQuery}"`, action: 'query' });
+      if (currentCategory !== 'all') chips.push({ label: `Dept: ${currentCategory}`, action: 'cat' });
+      if (currentMaxPrice < 1500) chips.push({ label: `Max Price: $${currentMaxPrice}`, action: 'price' });
+      currentBrands.forEach(b => chips.push({ label: `Brand: ${b}`, action: `brand_${b}` }));
+      if (currentMinRating > 0) chips.push({ label: `Rating: ≥ ${currentMinRating}★`, action: 'rating' });
+      if (inStockOnly) chips.push({ label: 'In Stock Only', action: 'instock' });
+      if (dealsOnly) chips.push({ label: 'On Sale', action: 'deals' });
+
+      if (chips.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = `
+        <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Active Filters:</span>
+        ${chips.map(c => `
+          <span class="filter-chip">
+            ${c.label}
+            <span class="filter-chip-remove" onclick="removeChip('${c.action}')">&times;</span>
+          </span>
+        `).join('')}
+      `;
+    }
+
+    function removeChip(action) {
+      if (action === 'query') {
+        searchQuery = '';
+        const inp = document.getElementById('globalSearchInput');
+        if (inp) inp.value = '';
+      } else if (action === 'cat') {
+        currentCategory = 'all';
+        const allCat = document.querySelector('input[name="cat"][value="all"]');
+        if (allCat) allCat.checked = true;
+      } else if (action === 'price') {
+        currentMaxPrice = 1500;
+        const slider = document.getElementById('priceRangeSlider');
+        if (slider) slider.value = 1500;
+        document.getElementById('priceRangeValue').textContent = 'Up to $1500';
+      } else if (action.startsWith('brand_')) {
+        const brand = action.replace('brand_', '');
+        currentBrands = currentBrands.filter(b => b !== brand);
+        const bCheck = document.querySelector(`input[name="brand"][value="${brand}"]`);
+        if (bCheck) bCheck.checked = false;
+      } else if (action === 'rating') {
+        currentMinRating = 0;
+        const rCheck = document.querySelector('input[name="minRating"][value="0"]');
+        if (rCheck) rCheck.checked = true;
+      } else if (action === 'instock') {
+        inStockOnly = false;
+        document.getElementById('inStockOnlyCheckbox').checked = false;
+      } else if (action === 'deals') {
+        dealsOnly = false;
+        document.getElementById('dealsOnlyCheckbox').checked = false;
+      }
+      filterAndRenderCatalog();
+    }
+
+    function resetFilters() {
+      searchQuery = '';
+      currentCategory = 'all';
+      currentMaxPrice = 1500;
+      currentBrands = [];
+      currentMinRating = 0;
+      inStockOnly = false;
+      dealsOnly = false;
+
+      document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+      const allCat = document.querySelector('input[name="cat"][value="all"]');
+      if (allCat) allCat.checked = true;
+      const allRate = document.querySelector('input[name="minRating"][value="0"]');
+      if (allRate) allRate.checked = true;
+      const slider = document.getElementById('priceRangeSlider');
+      if (slider) slider.value = 1500;
+      document.getElementById('priceRangeValue').textContent = 'Up to $1500';
+
+      filterAndRenderCatalog();
+    }
+
+    function initShopPage() {
+      parseURLParams();
+
+      // Category filter events
+      document.querySelectorAll('input[name="cat"]').forEach(input => {
+        input.addEventListener('change', (e) => {
+          if (e.target.value === 'all') {
+            document.querySelectorAll('input[name="cat"]').forEach(c => c.checked = false);
+            e.target.checked = true;
+            currentCategory = 'all';
+          } else {
+            const all = document.querySelector('input[name="cat"][value="all"]');
+            if (all) all.checked = false;
+            currentCategory = e.target.value;
+          }
+          filterAndRenderCatalog();
+        });
+      });
+
+      // Price slider
+      const slider = document.getElementById('priceRangeSlider');
+      if (slider) {
+        slider.addEventListener('input', (e) => {
+          currentMaxPrice = parseInt(e.target.value, 10);
+          document.getElementById('priceRangeValue').textContent = `Up to $${currentMaxPrice}`;
+          filterAndRenderCatalog();
+        });
+      }
+
+      // Brand checkboxes
+      document.querySelectorAll('input[name="brand"]').forEach(input => {
+        input.addEventListener('change', () => {
+          currentBrands = Array.from(document.querySelectorAll('input[name="brand"]:checked')).map(c => c.value);
+          filterAndRenderCatalog();
+        });
+      });
+
+      // Rating radio
+      document.querySelectorAll('input[name="minRating"]').forEach(input => {
+        input.addEventListener('change', (e) => {
+          currentMinRating = parseFloat(e.target.value) || 0;
+          filterAndRenderCatalog();
+        });
+      });
+
+      // In-stock & deals checkboxes
+      document.getElementById('inStockOnlyCheckbox')?.addEventListener('change', (e) => {
+        inStockOnly = e.target.checked;
+        filterAndRenderCatalog();
+      });
+
+      document.getElementById('dealsOnlyCheckbox')?.addEventListener('change', (e) => {
+        dealsOnly = e.target.checked;
+        filterAndRenderCatalog();
+      });
+
+      // Sort dropdown
+      document.getElementById('shopSortSelect')?.addEventListener('change', (e) => {
+        currentSort = e.target.value;
+        filterAndRenderCatalog();
+      });
+
+      // Clear all
+      document.getElementById('clearAllFiltersBtn')?.addEventListener('click', resetFilters);
+
+      filterAndRenderCatalog();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initShopPage);
+    } else {
+      initShopPage();
+    }
+  </script>
+</body>
+</html>

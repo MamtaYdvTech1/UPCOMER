@@ -1,0 +1,11 @@
+<svg width="210" height="46" viewBox="0 0 210 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Upcomer Neon Green Logo Icon -->
+  <g transform="translate(2, 2)">
+    <path fill="#00E53A" d="M 0 12 C 0 5.37 5.37 0 12 0 C 18.63 0 24 5.37 24 12 V 24 C 24 29.5 19.5 34 14 34 C 8.5 34 0 29.5 0 24 V 12 Z"/>
+    <path fill="#FFFFFF" d="M 7 12 C 7 9.24 9.24 7 12 7 C 14.76 7 17 9.24 17 12 V 24 C 17 25.65 15.65 27 14 27 C 12.35 27 11 25.65 11 24 V 17 H 7 V 12 Z"/>
+    <path fill="#00E53A" d="M 17 14 L 25 2 L 33 14 H 28 V 30 C 28 32.2 26.2 34 24 34 H 22 C 19.8 34 18 32.2 18 30 V 14 H 17 Z"/>
+  </g>
+
+  <!-- 'comer' text in dark navy/black -->
+  <text x="56" y="34" font-family="'Outfit', 'Inter', system-ui, sans-serif" font-weight="900" font-size="33" fill="#0F172A" letter-spacing="-1.2">comer</text>
+</svg>

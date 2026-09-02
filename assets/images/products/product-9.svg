@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240">
+  <rect width="300" height="240" rx="8" fill="#F8FAFC"/>
+  <!-- Hair Dryer -->
+  <path d="M100 80 L220 80 Q235 80 235 95 Q235 110 220 110 L100 110 Z" fill="#1E293B"/>
+  <rect x="75" y="75" width="25" height="40" rx="4" fill="#E53935"/>
+  <path d="M125 110 L140 185 Q145 195 130 195 Q115 195 115 185 L105 110 Z" fill="#334155"/>
+  <circle cx="127" cy="140" r="3" fill="#EF4444"/>
+  <circle cx="125" cy="160" r="3" fill="#38BDF8"/>
+</svg>

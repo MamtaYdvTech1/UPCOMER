@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" rx="12" fill="#FBF5F3"/>
+  <!-- Bottle 1 (Purple) -->
+  <rect x="110" y="80" width="55" height="150" rx="20" fill="#6B46C1"/>
+  <rect x="125" y="55" width="25" height="25" rx="4" fill="#E9D8FD"/>
+  <rect x="120" y="110" width="35" height="60" rx="6" fill="#805AD5"/>
+  <!-- Bottle 2 (White/Gold) -->
+  <rect x="180" y="70" width="45" height="160" rx="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="190" y="45" width="25" height="25" rx="12" fill="#D69E2E"/>
+  <rect x="188" y="100" width="29" height="70" rx="4" fill="#EDF2F7"/>
+  <!-- Jar (Bronze/Cream) -->
+  <ellipse cx="275" cy="180" rx="45" ry="30" fill="#DD6B20"/>
+  <ellipse cx="275" cy="165" rx="45" ry="15" fill="#FBD38D"/>
+  <rect x="230" y="165" width="90" height="40" rx="6" fill="#DD6B20"/>
+  <!-- Subtle sparkles -->
+  <path d="M70 70 L75 80 L85 85 L75 90 L70 100 L65 90 L55 85 L65 80 Z" fill="#F6AD55"/>
+  <path d="M330 90 L333 97 L340 100 L333 103 L330 110 L327 103 L320 100 L327 97 Z" fill="#D69E2E"/>
+</svg>

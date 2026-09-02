@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240">
+  <rect width="300" height="240" rx="8" fill="#F8FAFC"/>
+  <!-- Nike Red/White Air Max Sneaker -->
+  <path d="M50 175 L250 175 C250 175, 240 145, 215 145 C190 145, 175 110, 130 100 C105 95, 75 115, 55 145 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <!-- Red Nike Swoosh Accent -->
+  <path d="M85 145 Q140 145 205 130 Q150 160 110 155 Z" fill="#E53935"/>
+  <!-- Sole with Air Bubble -->
+  <path d="M45 175 L255 175 C260 175, 260 198, 250 202 L50 202 C40 202, 40 175, 45 175 Z" fill="#0F172A"/>
+  <rect x="180" y="182" width="35" height="12" rx="4" fill="#E53935" opacity="0.8"/>
+</svg>

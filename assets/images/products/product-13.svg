@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240">
+  <rect width="300" height="240" rx="8" fill="#F8FAFC"/>
+  <!-- Smart Fitness Band -->
+  <ellipse cx="150" cy="120" rx="60" ry="80" fill="none" stroke="#1E293B" stroke-width="16"/>
+  <rect x="135" y="40" width="30" height="50" rx="10" fill="#0F172A"/>
+  <rect x="140" y="46" width="20" height="38" rx="4" fill="#3B82F6"/>
+  <text x="150" y="70" font-family="sans-serif" font-weight="bold" font-size="10" fill="#FFFFFF" text-anchor="middle">10:45</text>
+</svg>

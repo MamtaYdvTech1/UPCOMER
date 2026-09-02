@@ -1,0 +1,7 @@
+<svg width="130" height="38" viewBox="0 0 130 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <text x="2" y="25" font-family="'Outfit', 'Inter', Arial, sans-serif" font-weight="900" font-size="28" fill="#111827" letter-spacing="-1">amazon</text>
+  <text x="96" y="16" font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="12" fill="#FF9900">.com</text>
+  <!-- Smile arrow from 'a' to 'z' -->
+  <path d="M 12 28 Q 50 39 84 27" stroke="#FF9900" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <path d="M 78 24 L 86 27 L 82 32" stroke="#FF9900" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="#FF9900"/>
+</svg>

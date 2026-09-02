@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Multi-Step Checkout — Upcomer Store</title>
+  <meta name="description" content="Complete your secure order with 256-bit SSL encryption, express delivery, and payment options on Upcomer.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-theme="light">
+
+  <!-- ==========================================================================
+       CHECKOUT HEADER (Minimal, distraction-free & secure)
+       ========================================================================== -->
+  <header style="background-color:var(--bg-header); color:#ffffff; padding:18px 0; border-bottom:1px solid rgba(255,255,255,0.1);">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between;">
+      <a href="index.html" class="master-brand">
+        <img src="assets/images/logo/upcomer-cropped-logo.png" alt="Upcomer" style="height:38px;">
+      </a>
+      <div style="display:flex; align-items:center; gap:8px; font-size:0.9rem; color:#cbd5e1;">
+        <span>🔒 <strong>256-Bit Encrypted Secure Checkout</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN CHECKOUT CONTENT
+       ========================================================================== -->
+  <main class="container" style="padding-top: 36px; padding-bottom: 70px;">
+    
+    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">
+      <a href="cart.html">← Back to Shopping Cart</a>
+    </div>
+
+    <div class="cart-page-layout">
+      
+      <!-- Left: 5-Step Checkout Accordion / Stepper -->
+      <div class="checkout-steps-wrap">
+        
+        <!-- Auth Required Notice Banner (When Logged Out) -->
+        <div class="checkout-auth-banner" id="checkoutAuthBannerLoggedOut" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:44px; height:44px; border-radius:50%; background:rgba(16,185,129,0.15); color:var(--color-accent); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">
+                🔒
+              </div>
+              <div>
+                <h4 style="font-size:1.02rem; font-weight:800; color:var(--text-main); margin-bottom:2px;">Account Sign-In Required for Checkout</h4>
+                <p style="font-size:0.84rem; color:var(--text-muted); margin:0;">Please sign in or create an account to verify your delivery address and complete payment securely.</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <a href="login.html?redirect=checkout.html" class="btn btn-primary btn-sm">Sign In →</a>
+              <a href="register.html?redirect=checkout.html" class="btn btn-secondary btn-sm">Create Account</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verified User Banner (When Logged In) -->
+        <div class="checkout-auth-banner signed-in" id="checkoutAuthBannerSignedIn" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="color:var(--color-success); font-size:1.2rem; font-weight:800;">✓</span>
+              <span style="font-size:0.9rem; color:var(--text-main);">Signed in as <strong><span id="chkSignedInName">Alex Morgan</span></strong> (<span id="chkSignedInEmail" style="color:var(--text-muted);">alex@example.com</span>)</span>
+            </div>
+            <a href="login.html?redirect=checkout.html" style="font-size:0.84rem; color:var(--color-accent); font-weight:700;">Switch Account</a>
+          </div>
+        </div>
+
+        <!-- STEP 1: Customer Contact -->
+        <div class="checkout-step-card active">
+          <div class="step-card-header">
+            <div class="step-number-circle">1</div>
+            <h3 class="step-card-title">Customer Contact Information</h3>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label class="form-label">Email Address <span style="color:#ef4444; font-weight:800;">*</span></label>
+              <input type="email" id="checkoutEmail" class="form-input" placeholder="e.g. alex.morgan@gmail.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number <span style="color:#ef4444; font-weight:800;">*</span></label>
+              <input type="tel" id="checkoutPhone" class="form-input" placeholder="e.g. +1 (555) 019-2834" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Shipping Address -->
+        <div class="checkout-step-card active">
+          <div class="step-card-header">
+            <div class="step-number-circle">2</div>
+            <h3 class="step-card-title">Shipping & Delivery Address</h3>
+          </div>
+
+          <!-- Saved Address Selector -->
+          <div id="savedAddressPickerWrap" style="margin-bottom:16px; display:none;">
+            <label class="form-label">Choose from Saved Addresses:</label>
+            <select id="savedAddressSelect" class="form-input" style="margin-top:6px;">
+              <option value="">-- Enter New Address or Choose Saved --</option>
+            </select>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+            <div class="form-group">
+              <label class="form-label">First Name <span style="color:#ef4444; font-weight:800;">*</span></label>
+              <input type="text" id="shipFirstName" class="form-input" placeholder="e.g. Alex" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name <span style="color:#ef4444; font-weight:800;">*</span></label>
+              <input type="text" id="shipLastName" class="form-input" placeholder="e.g. Morgan" required>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:16px;">
+            <label class="form-label">Street Address <span style="color:#ef4444; font-weight:800;">*</span></label>
+            <input type="text" id="shipStreet" class="form-input" placeholder="e.g. 742 Evergreen Terrace, Apt 4B" required>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:16px; margin-bottom:16px;">
+            <div class="form-group">
+              <label class="form-label">City <span style="color:#ef4444; font-weight:800;">*</span></label>
+              <input type="text" id="shipCity" class="form-input" placeholder="e.g. San Francisco" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">State / Region <span style="color:#ef4444; font-weight:800;">*</span></label>
+              <input type="text" id="shipState" class="form-input" placeholder="e.g. California (CA)" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Postal Code <span style="color:#ef4444; font-weight:800;">*</span></label>
+              <input type="text" id="shipPostal" class="form-input" placeholder="e.g. 94107" required>
+            </div>
+          </div>
+
+          <div class="form-checkbox-row">
+            <input type="checkbox" id="saveAddressCheckbox" checked>
+            <label for="saveAddressCheckbox">Save this address to my Upcomer profile for future 1-click checkout</label>
+          </div>
+        </div>
+
+        <!-- STEP 3: Delivery Options -->
+        <div class="checkout-step-card active">
+          <div class="step-card-header">
+            <div class="step-number-circle">3</div>
+            <h3 class="step-card-title">Delivery Method</h3>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <label class="payment-option-card selected" id="standardShipOption">
+              <input type="radio" name="shippingSpeed" value="standard" checked style="accent-color:var(--color-accent);">
+              <div style="flex:1;">
+                <div style="font-weight:700; font-size:0.95rem;">Standard Tracked Delivery (2-4 Business Days)</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Dispatched via UPS / USPS Tracked Ground</div>
+              </div>
+              <strong id="standardShipFee" style="color:var(--color-success); font-size:1rem;">FREE</strong>
+            </label>
+
+            <label class="payment-option-card" id="expressShipOption">
+              <input type="radio" name="shippingSpeed" value="express" style="accent-color:var(--color-accent);">
+              <div style="flex:1;">
+                <div style="font-weight:700; font-size:0.95rem;">Express Priority Overnight (1-2 Business Days)</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Priority flight via FedEx Express</div>
+              </div>
+              <strong style="color:var(--text-main); font-size:1rem;">+$14.99</strong>
+            </label>
+          </div>
+        </div>
+
+        <!-- STEP 4: Payment Method -->
+        <div class="checkout-step-card active">
+          <div class="step-card-header">
+            <div class="step-number-circle">4</div>
+            <h3 class="step-card-title">Payment Method</h3>
+          </div>
+
+          <div class="payment-options-grid">
+            <div class="payment-option-card selected" data-pay="card">
+              <span style="font-size:1.5rem;">💳</span>
+              <div>
+                <strong>Credit / Debit Card</strong>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Visa, Mastercard, Amex</div>
+              </div>
+            </div>
+
+            <div class="payment-option-card" data-pay="paypal">
+              <span style="font-size:1.5rem;">🅿️</span>
+              <div>
+                <strong>PayPal Express</strong>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Instant 1-Click Pay</div>
+              </div>
+            </div>
+
+            <div class="payment-option-card" data-pay="upi">
+              <span style="font-size:1.5rem;">📱</span>
+              <div>
+                <strong>UPI / Instant Transfer</strong>
+                <div style="font-size:0.75rem; color:var(--text-muted);">GPay, PhonePe, Paytm</div>
+              </div>
+            </div>
+
+            <div class="payment-option-card" data-pay="cod">
+              <span style="font-size:1.5rem;">💵</span>
+              <div>
+                <strong>Cash on Delivery (COD)</strong>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Pay upon doorstep delivery</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Form View -->
+          <div id="cardPaymentFields" style="background-color:var(--bg-surface-alt); padding:20px; border-radius:var(--radius-md); border:1px solid var(--border-light);">
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Card Number <span style="color:#ef4444; font-weight:800;">*</span></label>
+              <input type="text" id="cardNumber" class="form-input" placeholder="4532 •••• •••• ••••">
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+              <div class="form-group">
+                <label class="form-label">Expiry Date <span style="color:#ef4444; font-weight:800;">*</span></label>
+                <input type="text" id="cardExpiry" class="form-input" placeholder="MM / YY">
+              </div>
+              <div class="form-group">
+                <label class="form-label">CVV / CVC <span style="color:#ef4444; font-weight:800;">*</span></label>
+                <input type="password" id="cardCvc" class="form-input" placeholder="3 or 4 digits" maxlength="4">
+              </div>
+            </div>
+          </div>
+
+          <div id="paypalPaymentFields" style="display:none; background-color:var(--bg-surface-alt); padding:20px; border-radius:var(--radius-md); text-align:center;">
+            <p style="color:var(--text-muted); font-size:0.9rem;">You will complete payment securely via PayPal Express modal.</p>
+          </div>
+
+          <div id="upiPaymentFields" style="display:none; background-color:var(--bg-surface-alt); padding:20px; border-radius:var(--radius-md);">
+            <div class="form-group">
+              <label class="form-label">UPI ID / VPA <span style="color:#ef4444; font-weight:800;">*</span></label>
+              <input type="text" id="upiId" class="form-input" placeholder="e.g. yourname@oksbi">
+            </div>
+          </div>
+
+          <div id="codPaymentFields" style="display:none; background-color:var(--bg-surface-alt); padding:20px; border-radius:var(--radius-md); text-align:center;">
+            <p style="color:var(--text-muted); font-size:0.9rem;">Pay by Cash or QR Code at your doorstep upon delivery.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Right: Sticky Order Summary Sidebar -->
+      <aside class="order-summary-card">
+        <h3 class="order-summary-title">Order Overview (<span id="chkCount">0</span> Items)</h3>
+
+        <div id="chkItemsList" style="max-height:240px; overflow-y:auto; margin-bottom:18px; padding-right:6px;">
+          <!-- Rendered via JS -->
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="chkSubtotal">$0.00</span>
+        </div>
+
+        <div class="summary-row" id="chkDiscountRow" style="display:none; color:var(--color-success);">
+          <span>Promo Discount</span>
+          <span id="chkDiscount">-$0.00</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Shipping Fee</span>
+          <span id="chkShipping">$0.00</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Estimated Tax (8%)</span>
+          <span id="chkTax">$0.00</span>
+        </div>
+
+        <div class="summary-row total">
+          <span>Total to Pay</span>
+          <span id="chkGrandTotal">$0.00</span>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" id="placeOrderBtn" style="margin-top:24px;" onclick="handlePlaceOrder();">
+          Place Order & Pay Now 🔒
+        </button>
+
+        <p style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin-top:14px; line-height:1.4;">
+          By placing this order, you agree to Upcomer's Terms of Service and Privacy Policy.
+        </p>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <footer class="master-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="assets/images/logo/upcomer-cropped-logo.png" alt="Upcomer" class="footer-logo-img">
+          <p class="footer-desc">Upcomer is your premier multi-view shopping platform for technology, footwear, and smart living.</p>
+          <div class="footer-socials">
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn x-twitter" title="Follow on X (Twitter)" aria-label="X (Twitter)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram" title="Follow on Instagram" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn facebook" title="Like on Facebook" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn youtube" title="Subscribe on YouTube" aria-label="YouTube">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn linkedin" title="Connect on LinkedIn" aria-label="LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="deals.html">Flash Deals</a></li>
+            <li><a href="shop.html?tag=bestseller">Best Sellers</a></li>
+            <li><a href="shop.html?tag=new">New Arrivals</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="track-order.html">Track Order</a></li>
+            <li><a href="orders.html">Order History</a></li>
+            <li><a href="account.html">Help & FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>My Account</h4>
+          <ul class="footer-links">
+            <li><a href="account.html">Account Dashboard</a></li>
+            <li><a href="wishlist.html">Saved Wishlist</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="account.html">Privacy Policy</a></li>
+            <li><a href="account.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Upcomer Inc. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    let selectedPaymentType = 'card';
+    let selectedShippingSpeed = 'standard';
+    let extraShippingFee = 0;
+
+    function initCheckout() {
+      const cart = window.UPCOMER_STORE.getCart();
+      if (cart.length === 0) {
+        window.location.href = 'cart.html';
+        return;
+      }
+
+      const user = window.UPCOMER_STORE.getCurrentUser();
+      const bannerLoggedOut = document.getElementById('checkoutAuthBannerLoggedOut');
+      const bannerSignedIn = document.getElementById('checkoutAuthBannerSignedIn');
+
+      if (user) {
+        if (bannerSignedIn) bannerSignedIn.style.display = 'block';
+        if (bannerLoggedOut) bannerLoggedOut.style.display = 'none';
+        const nameEl = document.getElementById('chkSignedInName');
+        const emailEl = document.getElementById('chkSignedInEmail');
+        if (nameEl) nameEl.textContent = user.name || `${user.firstName} ${user.lastName || ''}`.trim() || 'Verified User';
+        if (emailEl) emailEl.textContent = user.email || '';
+
+        if (user.email && !document.getElementById('checkoutEmail').value) document.getElementById('checkoutEmail').value = user.email;
+        if (user.phone && !document.getElementById('checkoutPhone').value) document.getElementById('checkoutPhone').value = user.phone;
+        if (user.firstName && !document.getElementById('shipFirstName').value) document.getElementById('shipFirstName').value = user.firstName;
+        if (user.lastName && !document.getElementById('shipLastName').value) document.getElementById('shipLastName').value = user.lastName;
+      } else {
+        if (bannerLoggedOut) bannerLoggedOut.style.display = 'block';
+        if (bannerSignedIn) bannerSignedIn.style.display = 'none';
+      }
+
+      // Populate Saved Addresses (only if user has saved addresses)
+      const addresses = window.UPCOMER_STORE.getSavedAddresses();
+      const addrSelect = document.getElementById('savedAddressSelect');
+      const addrWrap = document.getElementById('savedAddressPickerWrap');
+      if (addrSelect && addrWrap && addresses && addresses.length > 0) {
+        addrWrap.style.display = 'block';
+        addrSelect.innerHTML = `
+          <option value="">-- Enter Custom Address or Choose Saved --</option>
+          ${addresses.map((a) => `
+            <option value="${a.id}">
+              ${a.type || 'Home'} - ${a.fullName}, ${a.street}, ${a.city}
+            </option>
+          `).join('')}
+        `;
+
+        addrSelect.addEventListener('change', (e) => {
+          const picked = addresses.find(a => a.id === e.target.value);
+          if (picked) {
+            const parts = (picked.fullName || '').split(' ');
+            document.getElementById('shipFirstName').value = parts[0] || '';
+            document.getElementById('shipLastName').value = parts.slice(1).join(' ') || '';
+            document.getElementById('shipStreet').value = picked.street || '';
+            document.getElementById('shipCity').value = picked.city || '';
+            document.getElementById('shipState').value = picked.state || '';
+            document.getElementById('shipPostal').value = picked.postalCode || '';
+          }
+        });
+      }
+
+      // Payment Selection Switcher
+      document.querySelectorAll('.payment-option-card[data-pay]').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.payment-option-card[data-pay]').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          selectedPaymentType = card.getAttribute('data-pay');
+
+          document.getElementById('cardPaymentFields').style.display = selectedPaymentType === 'card' ? 'block' : 'none';
+          document.getElementById('paypalPaymentFields').style.display = selectedPaymentType === 'paypal' ? 'block' : 'none';
+          document.getElementById('upiPaymentFields').style.display = selectedPaymentType === 'upi' ? 'block' : 'none';
+          document.getElementById('codPaymentFields').style.display = selectedPaymentType === 'cod' ? 'block' : 'none';
+        });
+      });
+
+      // Shipping Speed Switcher
+      document.querySelectorAll('input[name="shippingSpeed"]').forEach(input => {
+        input.addEventListener('change', (e) => {
+          selectedShippingSpeed = e.target.value;
+          extraShippingFee = selectedShippingSpeed === 'express' ? 14.99 : 0;
+          document.querySelectorAll('#standardShipOption, #expressShipOption').forEach(c => c.classList.remove('selected'));
+          e.target.closest('.payment-option-card').classList.add('selected');
+          renderCheckoutSummary();
+        });
+      });
+
+      renderCheckoutSummary();
+    }
+
+    function renderCheckoutSummary() {
+      const cart = window.UPCOMER_STORE.getCart();
+      const count = window.UPCOMER_STORE.getCartCount();
+      const calculations = window.UPCOMER_STORE.getCartCalculations();
+
+      document.getElementById('chkCount').textContent = count;
+      document.getElementById('chkSubtotal').textContent = `$${calculations.subtotal.toFixed(2)}`;
+
+      const itemsListEl = document.getElementById('chkItemsList');
+      itemsListEl.innerHTML = cart.map(item => `
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border-light);">
+          <img src="${item.image}" alt="${item.name}" style="width:48px; height:48px; border-radius:var(--radius-xs); object-fit:cover; border:1px solid var(--border-light);">
+          <div style="flex:1;">
+            <div style="font-size:0.85rem; font-weight:700; color:var(--text-main);">${item.name}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${item.variant} · Qty: ${item.quantity}</div>
+          </div>
+          <span style="font-weight:700; font-size:0.9rem;">$${(item.price * item.quantity).toFixed(2)}</span>
+        </div>
+      `).join('');
+
+      if (calculations.discountAmount > 0) {
+        document.getElementById('chkDiscountRow').style.display = 'flex';
+        document.getElementById('chkDiscount').textContent = `-$${calculations.discountAmount.toFixed(2)}`;
+      } else {
+        document.getElementById('chkDiscountRow').style.display = 'none';
+      }
+
+      const shippingFee = calculations.shippingFee + extraShippingFee;
+      document.getElementById('chkShipping').textContent = shippingFee === 0 ? 'FREE' : `$${shippingFee.toFixed(2)}`;
+      document.getElementById('standardShipFee').textContent = calculations.shippingFee === 0 ? 'FREE' : `$${calculations.shippingFee.toFixed(2)}`;
+
+      const grandTotal = calculations.grandTotal + extraShippingFee;
+      document.getElementById('chkTax').textContent = `$${calculations.tax.toFixed(2)}`;
+      document.getElementById('chkGrandTotal').textContent = `$${grandTotal.toFixed(2)}`;
+    }
+
+    function handlePlaceOrder() {
+      // 1. Mandatory Login/Auth Check
+      const currentUser = window.UPCOMER_STORE.getCurrentUser();
+      if (!currentUser) {
+        const banner = document.getElementById('checkoutAuthBannerLoggedOut');
+        if (banner) {
+          banner.classList.add('highlight-error');
+          banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        window.UPCOMER_STORE.showToast('Please sign in or create an account to proceed with checkout and payment 🔒', 'warning');
+        setTimeout(() => {
+          window.location.href = 'login.html?redirect=checkout.html';
+        }, 900);
+        return;
+      }
+
+      // 2. Validate Fields
+      const email = document.getElementById('checkoutEmail').value.trim();
+      const phone = document.getElementById('checkoutPhone').value.trim();
+      const firstName = document.getElementById('shipFirstName').value.trim();
+      const lastName = document.getElementById('shipLastName').value.trim();
+      const street = document.getElementById('shipStreet').value.trim();
+      const city = document.getElementById('shipCity').value.trim();
+      const state = document.getElementById('shipState').value.trim();
+      const postal = document.getElementById('shipPostal').value.trim();
+
+      const emailEl = document.getElementById('checkoutEmail');
+      const firstEl = document.getElementById('shipFirstName');
+      const streetEl = document.getElementById('shipStreet');
+      const cityEl = document.getElementById('shipCity');
+
+      let hasError = false;
+      [emailEl, firstEl, streetEl, cityEl].forEach(el => {
+        if (el && !el.value.trim()) {
+          el.style.borderColor = 'var(--color-danger)';
+          el.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.25)';
+          if (!hasError) {
+            el.focus();
+            hasError = true;
+          }
+        } else if (el) {
+          el.style.borderColor = '';
+          el.style.boxShadow = '';
+        }
+      });
+
+      if (hasError) return;
+
+      const btn = document.getElementById('placeOrderBtn');
+      btn.disabled = true;
+      btn.textContent = 'Processing Order... ⏳';
+
+      const calculations = window.UPCOMER_STORE.getCartCalculations();
+      const grandTotal = calculations.grandTotal + extraShippingFee;
+
+      const orderData = {
+        shippingAddress: {
+          fullName: `${firstName} ${lastName}`.trim(),
+          phone: phone,
+          street: street,
+          city: city,
+          state: state,
+          postalCode: postal,
+          country: 'United States'
+        },
+        shippingMethod: {
+          name: selectedShippingSpeed === 'express' ? 'Express' : 'Standard',
+          price: calculations.shippingFee + extraShippingFee
+        },
+        paymentMethod: {
+          type: selectedPaymentType.toUpperCase(),
+          last4: selectedPaymentType === 'card' ? '4242' : (selectedPaymentType === 'paypal' ? email : 'UPI-PAY'),
+          brand: selectedPaymentType === 'card' ? 'Visa' : selectedPaymentType.toUpperCase()
+        },
+        totalAmount: grandTotal
+      };
+
+      // Save address if checked
+      if (document.getElementById('saveAddressCheckbox')?.checked) {
+        window.UPCOMER_STORE.saveAddress({
+          fullName: `${firstName} ${lastName}`.trim(),
+          phone: phone,
+          street: street,
+          city: city,
+          state: state,
+          postalCode: postal,
+          country: 'United States',
+          type: 'Shipping'
+        });
+      }
+
+      setTimeout(() => {
+        const res = window.UPCOMER_STORE.createOrder(orderData);
+        if (res.success) {
+          window.location.href = `order-success.html?orderId=${res.order.id}`;
+        } else {
+          window.UPCOMER_STORE.showToast(res.message || 'Error processing order.', 'error');
+          btn.disabled = false;
+          btn.textContent = 'Place Order & Pay Now 🔒';
+        }
+      }, 700);
+    }
+
+    document.addEventListener('DOMContentLoaded', initCheckout);
+  </script>
+</body>
+</html>

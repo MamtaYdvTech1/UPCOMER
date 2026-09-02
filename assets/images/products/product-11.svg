@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240">
+  <rect width="300" height="240" rx="8" fill="#F8FAFC"/>
+  <!-- Xiaomi Bluetooth Mouse -->
+  <ellipse cx="150" cy="120" rx="45" ry="65" fill="#334155"/>
+  <ellipse cx="150" cy="115" rx="42" ry="60" fill="#1E293B"/>
+  <line x1="150" y1="55" x2="150" y2="90" stroke="#64748B" stroke-width="2"/>
+  <rect x="145" y="70" width="10" height="18" rx="4" fill="#94A3B8"/>
+</svg>

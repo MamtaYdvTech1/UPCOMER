@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" width="320" height="400">
+  <rect width="320" height="400" rx="16" fill="#F0F9FF"/>
+  <!-- Fashion male illustration with plaid shirt -->
+  <circle cx="160" cy="110" r="42" fill="#BAE6FD"/>
+  <!-- Short hair -->
+  <path d="M125 100 C125 65, 195 65, 195 100 V110 H125 Z" fill="#1E293B"/>
+  <!-- Face -->
+  <ellipse cx="160" cy="120" rx="26" ry="32" fill="#FDE68A"/>
+  <path d="M148 135 Q160 144 172 135" stroke="#78350F" stroke-width="2.5" fill="none"/>
+  <!-- Plaid Shirt -->
+  <path d="M90 190 Q160 175 230 190 L250 400 H70 Z" fill="#0284C7"/>
+  <!-- Plaid pattern lines -->
+  <line x1="120" y1="190" x2="120" y2="400" stroke="#FFFFFF" stroke-width="4" opacity="0.6"/>
+  <line x1="200" y1="190" x2="200" y2="400" stroke="#FFFFFF" stroke-width="4" opacity="0.6"/>
+  <line x1="70" y1="260" x2="250" y2="260" stroke="#FFFFFF" stroke-width="4" opacity="0.6"/>
+  <line x1="70" y1="330" x2="250" y2="330" stroke="#FFFFFF" stroke-width="4" opacity="0.6"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" rx="12" fill="#FFFBEB"/>
+  <!-- Teddy Dog Plush Toy -->
+  <!-- Body -->
+  <ellipse cx="200" cy="190" rx="65" ry="55" fill="#F59E0B"/>
+  <ellipse cx="200" cy="195" rx="40" ry="35" fill="#FEF3C7"/>
+  <!-- Head -->
+  <circle cx="200" cy="105" r="50" fill="#F59E0B"/>
+  <!-- Ears -->
+  <ellipse cx="145" cy="105" rx="18" ry="35" fill="#92400E"/>
+  <ellipse cx="255" cy="105" rx="18" ry="35" fill="#92400E"/>
+  <!-- Muzzle & Nose -->
+  <ellipse cx="200" cy="115" rx="22" ry="16" fill="#FEF3C7"/>
+  <ellipse cx="200" cy="106" rx="9" ry="6" fill="#1E293B"/>
+  <path d="M200 112 V118 Q194 124 190 120 M200 118 Q206 124 210 120" stroke="#1E293B" stroke-width="2" fill="none"/>
+  <!-- Eyes -->
+  <circle cx="182" cy="98" r="5" fill="#1E293B"/>
+  <circle cx="218" cy="98" r="5" fill="#1E293B"/>
+  <circle cx="184" cy="96" r="1.5" fill="#FFFFFF"/>
+  <circle cx="220" cy="96" r="1.5" fill="#FFFFFF"/>
+  <!-- Paws -->
+  <circle cx="155" cy="225" r="16" fill="#F59E0B"/>
+  <circle cx="245" cy="225" r="16" fill="#F59E0B"/>
+</svg>
